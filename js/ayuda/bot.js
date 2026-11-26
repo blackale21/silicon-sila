@@ -192,7 +192,7 @@
      NO es un menú: sirven para ENTENDER consultas escritas así y llevarlas a las fichas justas.
      Las que los manuales no cubren no están acá: siguen el camino normal (no se inventa). */
   const FRASES = [
-    ['no me llega el código | no me llega el mail de activación', ['invitacion-y-registracion-no-llega-mail-invitacion', 'invitacion-y-registracion-crear-contrasena-desde-mail']],
+    ['no me llega el código | no me llega el mail de activación', ['acceso-no-llega-codigo', 'invitacion-y-registracion-no-llega-mail-invitacion', 'invitacion-y-registracion-crear-contrasena-desde-mail']],
     ['no puedo ingresar a la app | no me deja iniciar sesión | no puedo entrar a la app', ['acceso-olvide-contrasena', 'invitacion-y-registracion-entrar-a-la-app', 'invitacion-y-registracion-despues-de-enviar-solicitud', 'invitacion-y-registracion-ya-tengo-usuario-otro-barrio']],
     ['no puedo registrar mi face id | no me deja cargar la foto del face id', ['selfie-id-autoempadronamiento-sacar-selfie', 'selfie-id-autoempadronamiento-pide-documento']],
     ['mi face id no me reconoce en la entrada', ['selfie-id-autoempadronamiento-aprobacion-y-rechazo']],
@@ -201,9 +201,20 @@
     ['dónde subo el comprobante', ['informar-pagos-registrar', 'expensas-informar-pago']],
     ['la app no la puedo descargar | no puedo bajar la app', ['invitacion-y-registracion-bajar-la-app']],
     ['me da error al cargar documentos | error al cargar el seguro', ['autogestion-de-documentacion-seguro-art', 'autogestion-de-documentacion-antecedentes-penales', 'autogestion-de-documentacion-estado']]];
+  // más frases de la auditoría de los 5 temas (26/11)
+  FRASES.push(
+    ['el face id no me reconoce | la cara no me reconoce en la entrada | no me abre con la cara | el facial no me abre', ['face-id-no-me-abre']],
+    ['quiero volver a hacer el face id | cambiar la foto del face id | rehacer la selfie', ['reiniciar-empadronamiento']],
+    ['qué es el face id del barrio | cómo funciona el face id de la entrada | cómo hago para entrar con la cara | quiero entrar al barrio con la cara', ['acceso-face-id-entrada', 'selfie-id-autoempadronamiento-sacar-selfie']],
+    ['me sonó un llamado de guardia | llamado de guardia qué hago', ['timbre-autorizar-rechazar']],
+    ['cuántos invitados puedo poner | cuántas personas puedo invitar', ['autorizaciones-invitacion-sin-datos', 'amenities-invitar']],
+    ['ya mandé los papeles y no me dicen nada | mandé la documentación y no me contestan', ['autogestion-de-documentacion-estado']]);
+  // "no puedo ingresar/entrar" a secas (una sola palabra útil): las causas más comunes de ingreso
+  const INGRESAR_SOLO = /^\s*(hola[\s,.!]*)?no (puedo|logro|me deja) (ingresar|entrar|loguearme|iniciar sesi[oó]n)[\s.!?]*$/i;
   const GENERIC_F = /^(quiero|puedo|tengo|deja|hace|hacer|como|donde|cómo|dónde|para|desde|necesito|esta|está)$/;
   const fw = (x) => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter((w) => (w.length > 3 || w === 'id' || w === 'app') && !GENERIC_F.test(w)).map((w) => w.slice(0, 5));
   function porFrase(q) {
+    if (INGRESAR_SOLO.test(q)) return ['acceso-olvide-contrasena', 'acceso-iniciar-sesion', 'invitacion-y-registracion-entrar-a-la-app', 'acceso-celular-nuevo'].map((id) => KB.K.cards.find((c) => c.id === id)).filter(Boolean);
     const qw = new Set(fw(q));
     if (qw.size < 2) return null;
     let best = null;
@@ -349,9 +360,16 @@
     return false;
   }
 
+  const NO_DOC = /\b(barrera|port[oó]n|molinete|tag|control remoto|tarjeta)\b|\bqr\b.*\b(visita|invitad\w*|amig\w*)\b|\b(visita|invitad\w*)\b.*\bqr\b/i;
+  const ES_CARA = /cara|face|facial|selfie|reconoc|llave/i;
   async function handle(q, ctx) {
     st.ctx = ctx;
     st.phase = 'busy';
+    if (NO_DOC.test(q) && !ES_CARA.test(q)) {
+      st.caso.resultado = 'Sin solución documentada';
+      await CASOS.enviar('upsert', st.caso, 'Tema sin documentar en los manuales (barrera / tag / QR de visita): se ofrece la central');
+      return notFound();
+    }
     const d = KB.decide(q, ctx.previo ? {} : ctx);
     const fr0 = !ctx.module || ctx.previo ? porFrase(q) : null;
     const fr = fr0 && soloPermitidas(fr0);

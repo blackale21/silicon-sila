@@ -40,7 +40,7 @@
     cancha: ['amenit', 'cancha'], tenis: ['amenit'], padel: ['cancha', 'amenit'], futbol: ['cancha', 'amenit'], gimnasio: ['amenit'], gym: ['amenit'],
     reserva: ['reserv', 'amenit'], turno: ['reserv', 'turnos'], amenity: ['amenit'],
     luz: ['luces', 'encendido'], luces: ['encendido'], prender: ['encendido'], prendo: ['encendido'], encender: ['encendido'], iluminacion: ['luces', 'encendido'], reflector: ['luces', 'encendido'], reflectores: ['luces', 'encendido'],
-    cara: ['selfie', 'face'], facial: ['selfie', 'face'], rostro: ['selfie', 'face'], faceid: ['face', 'selfie'],
+    cara: ['selfie', 'face'], facial: ['selfie', 'face'], fais: ['face', 'selfie'], feis: ['face', 'selfie'], feisid: ['face', 'selfie'], aidi: ['selfie'], rostro: ['selfie', 'face'], faceid: ['face', 'selfie'],
     registrarme: ['regist', 'inscri'], regist: ['regist', 'inscri'], inscribirme: ['inscri', 'regist'], alta: ['regist', 'inscri'], empadronar: ['empadr'],
     anot: ['inscri', 'regist'], anotarme: ['inscri', 'regist'], login: ['logue', 'sesion'], loguear: ['logue', 'sesion'], loguearme: ['logue', 'sesion'],
     mail: ['correo'], email: ['correo', 'mail'], gmail: ['correo', 'mail'], hotmail: ['correo', 'mail'], clave: ['contrasena'], password: ['contrasena'],
@@ -324,7 +324,7 @@
   }
 
   /** Búsqueda en las fichas humanas; si la consulta nombra el módulo, sus fichas suman. */
-  const GUARDIA_RE = /guardia|operador|garita|web de guardia|lector|servidor|nube|excedid|migrar|egreso|salida|barrera|cámara|camara|webcam|display|tele|tv|monitor|pc|computadora de/i;
+  const GUARDIA_RE = /guardia|operador|garita|web de guardia|lector|servidor|nube|excedid|migrar|egreso|salida|barrera|cámara|camara|webcam|display|tele|tv\b|monitor|pc\b|computadora de/i;
   function searchCards(A, opts = {}) {
     const items = opts.module ? K.cards.filter((c) => c.module === opts.module) : K.cards;
     const qs = new Set(A.content.map(stem)), qc = new Set(A.context.map(stem));

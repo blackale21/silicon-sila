@@ -23,7 +23,9 @@ Método:
   - Co-residentes: la ficha avisa que los hijos tienen que ser mayores de 18 y que la invitación la manda la administración (no sale sola). Si no aparece Autogestión, primero hay que buscarla con el botón +.
   - Se reacomodaron preguntas que caían en la ficha equivocada: el timbre contra autorizar visitas, el QR de visitas contra el QR de inscripción, y el Face ID del celular contra el de la entrada.
 - **Botones de los 5 temas** apenas hay sesión. Cada botón muestra sus consultas. Se puede seguir escribiendo libre.
-- Resultado de la batería del buscador local: 33 de 40, antes 32 (sin regresiones).
+- **Resultado con Jev en vivo**: 123 de 131 frases bien (94 %), contra 78 de 92 antes. Sin sesión, 30 de 32 en los temas de ingreso. La batería del buscador local sube de 32 a 33 de 40.
+  - Las 8 que fallan son temas que los manuales no cubren. En esas el bot ofrece la ficha más parecida con la opción "Ninguna de estas", que deriva a la central.
+- Barrera, tag, control remoto o QR de una visita: como no están en los manuales, el bot lo dice y ofrece la central en vez de forzar una ficha parecida.
 
 ## Lo que los manuales NO responden (hoy el bot ofrece la central)
 
