@@ -84,12 +84,39 @@
       note(origen === 'prueba' ? `Prueba: ahora simulás que ${sesion ? 'YA iniciaste' : 'NO iniciaste'} sesión.` : (sesion ? 'Sesión iniciada.' : 'Sesión cerrada.'), 'warn');
       await say(sesion ? '<p>Listo, ya estás dentro. Contame qué te está pasando con la app y lo vemos juntos.</p>'
         : '<p>Te ayudo a ingresar a tu cuenta de Silicon Access, en la app o en la web. Contame qué te pasa.</p>', 30);
+      if (sesion) await mostrarTemas();
     }
   }
   pintarSesion();
   const sesBtn = $('.ay-ses');
   if (sesBtn) sesBtn.addEventListener('click', () => setSesion(!sesion, 'prueba'));
   window.addEventListener('message', (e) => { const m = e.data; if (m && m.type === 'sila-sesion') setSesion(!!m.logueado, 'silicon'); });
+
+  /* ── Los 5 temas principales: botones apenas hay sesión (no reemplazan escribir libre).
+     Cada tema muestra sus fichas; las que no existan en la base se saltean solas. ── */
+  const TEMAS = [
+    { k: 'faceid', label: 'Face ID', pregunta: '¿Qué te pasa con el Face ID?', ids: ['selfie-id-autoempadronamiento-sacar-selfie', 'selfie-id-no-encuentro', 'face-id-no-me-abre', 'selfie-id-rechazada', 'selfie-id-autoempadronamiento-aprobacion-y-rechazo', 'reiniciar-empadronamiento', 'face-id-familiares', 'selfie-consejos-foto'] },
+    { k: 'aut', label: 'Autorizaciones', pregunta: '¿Qué necesitás autorizar?', ids: ['app-movil-autorizar-visita', 'autorizaciones-invitacion-sin-datos', 'autorizaciones-permanente', 'autorizaciones-empresa-delivery', 'autorizaciones-ver-mis-autorizaciones', 'autorizaciones-visita-no-figura', 'app-movil-autorizacion-opciones-avanzadas', 'autorizaciones-cancelar-renovar'] },
+    { k: 'cores', label: 'Co-residentes', pregunta: '¿Qué necesitás con tus co-residentes?', ids: ['autogestion-agregar-corresidente', 'corresidente-hijo-autogestion-deshabilitada', 'autogestion-agregar-inquilino', 'corresidente-no-recibe-invitacion', 'autogestion-modificar-corresidente', 'autogestion-mail-corresidente', 'autogestion-que-es'] },
+    { k: 'datos', label: 'Carga de datos', pregunta: '¿Qué datos querés cargar o cambiar?', ids: ['perfil-cambiar-mis-datos', 'perfil-foto', 'autogestion-vehiculos-mascotas', 'vehiculo-eliminar', 'autogestion-de-documentacion-seguro-art', 'autogestion-de-documentacion-antecedentes-penales', 'autogestion-de-documentacion-estado', 'lote-no-aparece-vincular', 'mis-lotes-varios-barrios'] },
+    { k: 'acc', label: 'Problemas de acceso', pregunta: '¿Qué problema de acceso tenés?', ids: ['acceso-olvide-contrasena', 'acceso-cual-es-mi-usuario', 'acceso-celular-nuevo', 'acceso-app-pide-huella', 'face-id-no-me-abre', 'autorizaciones-visita-no-figura', 'llave-inactiva', 'estoy-llegando-no-llega'] },
+  ];
+  async function mostrarTemas() {
+    if (!sesion) return;
+    try { await KB.load(); } catch (_) { return; }
+    await say('<p>Estas son las consultas más comunes, tocá una o escribime con tus palabras:</p>', 20);
+    opts(TEMAS.map((t) => ({ label: t.label, run: () => { me(t.label); elegirTema(t); } })), 'ay-temas');
+  }
+  async function elegirTema(t) {
+    cortarSilencio();
+    st = { phase: 'busy', caso: newCaso(t.label), query: t.label, ctx: {}, card: null };
+    await guardar(`Consulta registrada · eligió el tema «${t.label}»`, 'registrado');
+    const cs = t.ids.map((id) => KB.K.cards.find((c) => c.id === id)).filter(Boolean);
+    st.phase = 'choose';
+    await say(`<p>${esc(t.pregunta)} Elegí una, o si no está, contámelo con tus palabras.</p>`, 20);
+    opts([...cs.map((c) => ({ label: c.title, run: () => { me(c.title); appendClar(c.title); answerCard(c); } })),
+      { label: 'Es otra cosa', run: () => { me('Es otra cosa'); otraCosa(); } }]);
+  }
 
   /* ── estado ── */
   let st = { phase: 'idle', caso: null, query: '', ctx: {}, card: null };
@@ -115,9 +142,9 @@
     d.remove();
   }
   async function say(html, chars) { await typing(chars ?? html.replace(/<[^>]+>/g, '').length); return add(html); }
-  function opts(list) {
+  function opts(list, cls) {
     const box = document.createElement('div');
-    box.className = 'ay-opts';
+    box.className = 'ay-opts' + (cls ? ' ' + cls : '');
     list.forEach((o) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -157,7 +184,8 @@
     const saludo = h < 12 ? '¡Buen día!' : h < 20 ? '¡Buenas tardes!' : '¡Buenas noches!';
     await say(sesion ? `<p>${saludo} Soy SILA, de Silicon Access. Contame qué te está pasando con la app y lo vemos juntos.</p>`
       : `<p>${saludo} Soy SILA, de Silicon Access. Te ayudo a <b>ingresar a tu cuenta</b>, en la app o en la web. Contame qué te pasa.</p>`, 40);
-    try { await KB.load(); } catch (e) { note('No pude cargar la información de ayuda en este momento.', 'bad'); }
+    try { await KB.load(); } catch (e) { note('No pude cargar la información de ayuda en este momento.', 'bad'); return; }
+    if (sesion && st.phase === 'idle') await mostrarTemas();
   }
 
   /* ── frases típicas de los vecinos (informe de la ticketera de Soporte) ──

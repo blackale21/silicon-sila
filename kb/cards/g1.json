@@ -423,13 +423,14 @@
     "module": "Timbre virtual",
     "title": "Autorizar o rechazar una visita desde el timbre",
     "ask": [
-      "cómo autorizo a una visita",
       "me sonó el timbre qué toco",
       "como rechazo a alguien que vino",
-      "dejé pasar a alguien por error",
       "cómo sé si la visita ya entró",
       "qué pasa si rechazo el ingreso",
-      "no sé cómo aceptar la visita en la app"
+      "no sé cómo aceptar la visita en la app",
+      "me está sonando el timbre, cómo dejo pasar a la visita",
+      "rechacé a mi visita sin querer",
+      "me sonó un llamado de guardia qué hago"
     ],
     "intro": "Es simple, te cuento.",
     "steps": [
@@ -439,7 +440,7 @@
         "quote": "Cuando recibas el llamado, en pantalla verás:"
       },
       {
-        "say": "Tocá Autorizar o Denegar, según corresponda.",
+        "say": "Tocá para autorizar o rechazar el ingreso.",
         "chunk": 158,
         "quote": "Podés autorizar o rechazar el ingreso directamente desde la App",
         "mark": [
@@ -651,11 +652,9 @@
     "title": "Desactivar el desbloqueo con huella o Face ID para atender más rápido",
     "ask": [
       "cada vez que suena el timbre me pide la huella",
-      "cómo saco el face id de la app",
       "tardo mucho en atender el timbre",
       "como desactivo el desbloqueo con autenticación",
-      "la app me pide patrón para abrir",
-      "quiero sacar la huella de la app"
+      "el timbre me pide la huella antes de atender"
     ],
     "intro": "Sí, eso se cambia desde tu perfil.",
     "steps": [
@@ -849,6 +848,11 @@
         "say": "La guardia recibe el aviso y puede verificar los datos de tu llegada.",
         "chunk": 75,
         "quote": "La guardia recibirá la notificación y podrá verificar la información sobre tu llegada."
+      },
+      {
+        "say": "Si no ves el ícono en el inicio, podés sumarlo a tu panel: tocá + y después Configurá tu panel.",
+        "chunk": 130,
+        "quote": "1 En el panel de inicio, tocá + y luego Configurá tu panel."
       }
     ]
   },
@@ -877,7 +881,7 @@
         "quote": "La guardia recibe información exacta sobre tu ubicación y acceso."
       },
       {
-        "say": "Así entrás sin tener que contactar a la guardia directamente.",
+        "say": "Te facilita la entrada: no hace falta que te comuniques directo con la guardia.",
         "chunk": 76,
         "quote": "Facilita la entrada al consorcio sin la necesidad de contactar directamente a la guardia."
       }
@@ -906,6 +910,13 @@
         "say": "Revisá que tengas Internet o datos móviles activos, así la alerta llega sin problemas.",
         "chunk": 76,
         "quote": "Verificá que tu conexión a Internet o datos móviles esté activa para que la alerta llegue sin inconvenientes a la guardia."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Si arriba en la app ves el aviso de barrio sin conexión, Estoy Llegando puede estar afectado hasta que vuelva internet.",
+        "chunk": 16,
+        "quote": "Timbre Virtual • Estoy Llegando • Autorizaciones e Invitaciones"
       }
     ]
   },

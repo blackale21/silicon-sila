@@ -14,21 +14,25 @@
     "intro": "Dale, es rápido.",
     "steps": [
       {
-        "say": "La app la usás cuando ya tenés tu usuario generado, que es el último paso de la inscripción.",
-        "chunk": 13,
-        "quote": "Por último será necesario generar y validar el usuario."
-      },
-      {
         "say": "Buscá la app de residente Silicon Access en el store de tu teléfono y descargala.",
         "chunk": 13,
         "quote": "App de residente Silicon Access descargada desde el store de su teléfono",
-        "mark": ["Descargá la App Silicon Access"]
+        "mark": [
+          "Descargá la App Silicon Access"
+        ]
       },
       {
-        "say": "Abrí la app, tocá Ya tengo una cuenta y entrá con tu DNI como usuario y la contraseña que creaste.",
+        "say": "Abrila y tocá Ya tengo una cuenta.",
         "chunk": 98,
-        "quote": "seleccionando “Ya tengo una cuenta” e ingresando su usuario (DNI) y la contraseña creada",
-        "mark": ["Ya tengo una cuenta"]
+        "quote": "seleccionando “Ya tengo una cuenta”",
+        "mark": [
+          "Ya tengo una cuenta"
+        ]
+      },
+      {
+        "say": "Entrá con tu usuario (tu correo o tu DNI) y tu contraseña.",
+        "chunk": 187,
+        "quote": "Usuario: tu correo electrónico o DNI"
       }
     ],
     "tips": [
@@ -54,6 +58,11 @@
     "intro": "Te cuento cómo funciona, así sabés dónde fijarte.",
     "steps": [
       {
+        "say": "Revisá la bandeja de entrada y también la carpeta de correo no deseado o spam.",
+        "chunk": 241,
+        "quote": "Te solicitamos revisar tu bandeja de entrada (y la carpeta de correo no deseado o spam)"
+      },
+      {
         "say": "El mail de invitación sale solo cuando la administración de tu barrio te manda la invitación desde su sistema.",
         "chunk": 97,
         "quote": "Cuando desde la Web de Administración se envía la invitación a un residente"
@@ -67,7 +76,9 @@
         "say": "Si ya te habían invitado antes o tenías un código de verificación, entrá por la opción Primera vez con tu DNI y tu correo.",
         "chunk": 98,
         "quote": "ingresar por la opción “Primera vez” e indicar su DNI y correo electrónico",
-        "mark": ["Primera vez que entro"]
+        "mark": [
+          "Primera vez que entro"
+        ]
       }
     ],
     "tips": [
@@ -77,9 +88,9 @@
         "quote": "Si la persona ya posee un usuario activo en Silicon Access, recibirá un correo de vinculación a su cuenta existente."
       },
       {
-        "say": "Si igual no te llega, podés pedir ayuda al soporte en www.silicon-access.com, sección Ayuda al Usuario.",
-        "chunk": 99,
-        "quote": "ingresando en nuestra web: www.silicon-access.com, sección “Ayuda al Usuario”"
+        "say": "Si no te llegó o ese mail ya no lo usás, pedile a la administración de tu barrio que te la reenvíe o que revise tu mail.",
+        "chunk": 194,
+        "quote": "será necesario que te pongas en contacto con la Administración de tu barrio para solicitarles el envío, o validar la dirección de mail que tenés registrada."
       }
     ]
   }

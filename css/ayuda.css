@@ -158,6 +158,10 @@
 .ay-opt.pri:hover { background: #1a7bff; }
 .ay-opts.used .ay-opt { opacity: 0.45; pointer-events: none; }
 .ay-opts.used .ay-opt.sel { opacity: 1; border-color: var(--ay-blue-hi); }
+/* los 5 temas principales (con sesión) */
+.ay-opts.ay-temas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+.ay-opts.ay-temas .ay-opt { padding: 11px 12px; font-weight: 600; font-size: 13.5px; border-color: rgba(61, 139, 255, 0.45); }
+.ay-opts.ay-temas .ay-opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* formulario de derivación */
 .ay-form { align-self: stretch; background: var(--ay-card); border: 1px solid var(--ay-line-hi); padding: 12px; border-radius: 12px; animation: ayMsg 0.35s var(--ay-ease) both; }

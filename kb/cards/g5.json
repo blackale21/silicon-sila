@@ -16,9 +16,9 @@
     "intro": "Tranqui, la contraseña la recuperás vos mismo en un par de minutos.",
     "steps": [
       {
-        "say": "Abrí la app y tocá Iniciar sesión.",
-        "chunk": 185,
-        "quote": "2 - En la pantalla principal, presiona Iniciar sesión.",
+        "say": "Abrí la app y tocá Iniciar sesión (en algunas versiones figura como Ya tengo una cuenta).",
+        "chunk": 184,
+        "quote": "2 - Ingresar a Ya tengo una cuenta.",
         "img": "9c7dbe35-3afc-4b70-b4bf-6e70810c0bc1",
         "mark": [
           "Iniciar sesión"
@@ -81,6 +81,16 @@
         "say": "La contraseña nueva tiene que cumplir los requisitos que te muestra la pantalla.",
         "chunk": 186,
         "quote": "La contraseña debe cumplir con los requisitos de seguridad indicados en la pantalla."
+      },
+      {
+        "say": "Si ya no usás el mail que tenés registrado, el cambio de mail lo hace la administración de tu barrio.",
+        "chunk": 202,
+        "quote": "Si necesitas modificar tu nombre, DNI, email, o algún otro dato, comunicate con la Administración de tu barrio."
+      },
+      {
+        "say": "Si después de todo esto seguís sin poder entrar, sacá una captura o un video del error: con eso lo analizan.",
+        "chunk": 242,
+        "quote": "te pedimos por favor que nos compartas una captura de pantalla o un video para realizar un análisis del mismo."
       }
     ]
   },
@@ -108,7 +118,18 @@
         "quote": "El correo también indica el usuario asociado a la cuenta"
       }
     ],
-    "tips": []
+    "tips": [
+      {
+        "say": "Si te cargó un familiar como corresidente, tu usuario es el mail que cargó para vos.",
+        "chunk": 200,
+        "quote": "A este email se le enviará el código de validación, y será el usuario de acceso."
+      },
+      {
+        "say": "Si te registraste con el mail de invitación nuevo, tu usuario es tu DNI.",
+        "chunk": 97,
+        "quote": "El usuario ya estará generado y será su número de DNI"
+      }
+    ]
   },
   {
     "id": "acceso-cambiar-contrasena",
@@ -139,7 +160,7 @@
         "quote": "en \"Seguridad\" presionar \"Editar\""
       },
       {
-        "say": "Escribí la clave temporal que te dieron y después tu contraseña nueva en los dos campos siguientes. Guardá.",
+        "say": "Completá los campos: si te dieron una clave temporal va primero esa, y después la contraseña nueva en los 2 campos siguientes. Guardá.",
         "chunk": 188,
         "quote": "Escribir la clave temporal Bienvenida, y luego la nueva contraseña de su elección en los 2 campos siguientes."
       }
@@ -161,7 +182,8 @@
       "como activo mi usuario con el código",
       "tengo el código de validación",
       "donde pongo el código",
-      "primera vez que entro a la app"
+      "primera vez que entro a la app",
+      "dónde pongo el código de 6 dígitos"
     ],
     "intro": "Buenísimo, con el código ya tenés casi todo. Hacé así:",
     "steps": [
@@ -182,7 +204,7 @@
       {
         "say": "Poné el Código de Activación que te llegó por mail y tocá Validar Código.",
         "chunk": 193,
-        "quote": "5 - Presionar Validar Código."
+        "quote": "4 - Ingresar el “Código de Activación” que te llegó por mail. 5 - Presionar Validar Código."
       },
       {
         "say": "Fijate que tu correo esté bien y creá tu contraseña.",
@@ -197,9 +219,19 @@
     ],
     "tips": [
       {
-        "say": "Si al validar te sale un error, anotá qué dice: con eso te pueden orientar.",
+        "say": "Si al validar te sale un error, anotá qué dice y contámelo: lo vemos con la central.",
         "chunk": 193,
-        "quote": "En el caso de recibir el mensaje de error, te pedimos que lo anotes"
+        "quote": "En el caso de recibir el mensaje de error, te pedimos que lo anotes y vuelvas a comunicarte con nosotros para poder orientarte."
+      },
+      {
+        "say": "Si en vez del código la pantalla te pide tu DNI y tu correo, completalos: el sistema te guía para crear y confirmar tu contraseña.",
+        "chunk": 98,
+        "quote": "Una vez confirmados los datos, el sistema lo guiará para crear y confirmar su contraseña"
+      },
+      {
+        "say": "Si el correo que te muestra está mal, cambiarlo lo hace la administración del barrio.",
+        "chunk": 202,
+        "quote": "Si necesitas modificar tu nombre, DNI, email, o algún otro dato, comunicate con la Administración de tu barrio."
       }
     ]
   },
@@ -232,7 +264,18 @@
         "quote": "será necesario que te pongas en contacto con la Administración de tu barrio para solicitarles el envío, o validar la dirección de mail que tenés registrada."
       }
     ],
-    "tips": []
+    "tips": [
+      {
+        "say": "Ojo: con el proceso nuevo de invitación ya no se manda código; te llega un mail con un enlace para crear tu contraseña.",
+        "chunk": 97,
+        "quote": "En este nuevo proceso ya no se utiliza el código alfanumérico de 6 dígitos."
+      },
+      {
+        "say": "Si ya te habían invitado antes, probá entrar por Primera vez con tu DNI y tu correo.",
+        "chunk": 98,
+        "quote": "ingresar por la opción “Primera vez” e indicar su DNI y correo electrónico"
+      }
+    ]
   },
   {
     "id": "acceso-codigo-da-error",
@@ -277,6 +320,11 @@
         "say": "Desde cualquier navegador entrá a web.silicon-access.com con el mismo usuario y contraseña de la app. Es una versión más simple que la app.",
         "chunk": 191,
         "quote": "también podés acceder desde cualquier navegador a la Web de Residente usando el mismo usuario y clave para tener una versión simplificada de las funcionalidades de la App."
+      },
+      {
+        "say": "La dirección es web.silicon-access.com.",
+        "chunk": 191,
+        "quote": "http://web.silicon-access.com"
       }
     ],
     "tips": []
@@ -293,9 +341,10 @@
       "sumar un corresidente",
       "como agrego a mi esposa a la app",
       "sumar a un familiar a mi lote",
-      "agregar a mi hijo como residente",
       "dar de alta a otra persona de mi casa",
-      "agregar a mi pareja"
+      "agregar a mi pareja",
+      "quiero agregar a mi suegra que vive conmigo",
+      "sumar a alguien que vive en mi casa"
     ],
     "intro": "Lo cargás vos desde la app y después lo valida la administración.",
     "steps": [
@@ -339,9 +388,9 @@
         "quote": "4 - Leer el aviso, y \"Continuar\"."
       },
       {
-        "say": "Completá nombre, apellido, documento, fecha de nacimiento, teléfono y un mail válido: ese mail va a ser su usuario y ahí le llega el código.",
+        "say": "Completá nombre, apellido, documento, fecha de nacimiento, sexo, nacionalidad, teléfono y un mail válido: a ese mail le va a llegar la invitación.",
         "chunk": 200,
-        "quote": "Ingresá un email válido. A este email se le enviará el código de validación, y será el usuario de acceso."
+        "quote": "Ingresá un email válido. A este email se le enviará el código de validación"
       },
       {
         "say": "Tocá Guardar.",
@@ -364,6 +413,21 @@
         "say": "Si no te aparece Autogestión, tocá el + de la pantalla principal y agregalo.",
         "chunk": 198,
         "quote": "Si no aparece, tocá el icono más y selecciónalo de la lista."
+      },
+      {
+        "say": "Si es tu hijo, tiene que ser mayor de 18; si no, consultalo con Atención al Propietario.",
+        "chunk": 235,
+        "quote": "tene en cuenta que deben mayor de 18 años"
+      },
+      {
+        "say": "Cuando ya tenga su usuario, hace su propio Face ID desde la app para entrar por las vías automáticas.",
+        "chunk": 235,
+        "quote": "debe entrar a la app y realizar el FACE ID, para el ingreso por vías automáticas."
+      },
+      {
+        "say": "Según cómo lo configuró tu barrio, podés tener todas o solo algunas de estas opciones.",
+        "chunk": 198,
+        "quote": "De acuerdo a la configuración de tu barrio, podrás utilizar todas o algunas de las opciones de este módulo."
       }
     ]
   },
@@ -376,7 +440,8 @@
       "como cargo a mi inquilino",
       "alquilé la casa como doy de alta al inquilino",
       "sumar inquilinos en la app",
-      "cargar contrato de alquiler"
+      "poner la fecha del contrato del inquilino",
+      "como doy de alta al inquilino"
     ],
     "intro": "Si tu barrio lo tiene habilitado, lo cargás vos desde la app.",
     "steps": [
@@ -430,12 +495,17 @@
       "registrar un vehículo",
       "agregar la patente de mi auto",
       "cargar mi mascota",
-      "registrar mi perro"
+      "registrar mi perro",
+      "compre auto nuevo como lo agrego",
+      "sumar la moto",
+      "agregar la camioneta de mi marido",
+      "cargar al gato en la app",
+      "registar vehiculo"
     ],
     "intro": "Se hace desde Autogestión, es corto.",
     "steps": [
       {
-        "say": "Entrá a la app y abrí Autogestión.",
+        "say": "Entrá a la app y abrí Autogestión (también está en Mi Perfil).",
         "chunk": 198,
         "quote": "2 - Abrir el ícono “Autogestión”",
         "img": "9d100b93-519f-4105-9c1e-07dc8ee53784",
@@ -470,11 +540,22 @@
       },
       {
         "say": "Tocá el botón + y completá los datos.",
-        "chunk": 199,
-        "quote": "Vehículos y Mascotas: Podrás agregar vehículos y mascotas con sus respectivos datos."
+        "chunk": 198,
+        "quote": "4 - Presionar el botón más para agregar cualquiera de las opciones."
       }
     ],
-    "tips": []
+    "tips": [
+      {
+        "say": "Si no te aparece Autogestión, tocá el + de la pantalla principal y agregalo.",
+        "chunk": 198,
+        "quote": "Si no aparece, tocá el icono más y selecciónalo de la lista."
+      },
+      {
+        "say": "Según cómo lo tenga configurado tu barrio, puede que no tengas todas las opciones de Autogestión.",
+        "chunk": 198,
+        "quote": "De acuerdo a la configuración de tu barrio, podrás utilizar todas o algunas de las opciones de este módulo."
+      }
+    ]
   },
   {
     "id": "autogestion-mail-corresidente",
@@ -486,7 +567,7 @@
       "agregar el mail de un familiar",
       "corregir el correo de un corresidente"
     ],
-    "intro": "Lo podés corregir vos desde Autogestión.",
+    "intro": "Si tu barrio lo permite, lo corregís vos desde Autogestión.",
     "steps": [
       {
         "say": "Abrí Autogestión y entrá a la solapa Corresidentes.",
@@ -499,16 +580,26 @@
         "quote": "4 - Haciendo clic en el ícono de llaves azul podrás modificar sus datos."
       },
       {
-        "say": "En el campo Email, escribí o corregí su correo y guardá.",
+        "say": "En el campo Email, escribí o corregí su correo.",
         "chunk": 201,
         "quote": "5 - En el campo Email, ingresar o modificar la dirección de correo."
+      },
+      {
+        "say": "Después avisale a la administración de tu barrio para que le manden por mail la invitación.",
+        "chunk": 199,
+        "quote": "deberás informar a la Administración de tu barrio para que envíen por mail el correo de invitación"
       }
     ],
     "tips": [
       {
-        "say": "Ese mail es al que le llega el código para activar la app y el que se usa para recuperar la contraseña.",
+        "say": "Ese mail es al que le llega la invitación para activar la app, y el que se usa para recuperar la contraseña.",
         "chunk": 201,
-        "quote": "También se utiliza en el proceso de cambio de contraseña."
+        "quote": "Esta dirección será utilizada para el envío del correo de invitación, que incluye el código de validación"
+      },
+      {
+        "say": "Editarlo depende de cómo lo configuró tu barrio; si no te deja, consultá con la administración.",
+        "chunk": 199,
+        "quote": "si la configuración del barrio lo permite, podrás modificarlos haciendo clic en el ícono de llaves"
       }
     ]
   },
@@ -521,7 +612,11 @@
       "cambiar mi número de teléfono",
       "cambiar mi mail",
       "mi DNI está mal cargado",
-      "cambiar mi nombre en la app"
+      "cambiar mi nombre en la app",
+      "me equivocaron el apellido",
+      "cambie de celular y de numero",
+      "el mail que tengo cargado ya no lo uso",
+      "corregir mi fecha de nacimiento"
     ],
     "intro": "Depende del dato, te explico.",
     "steps": [
@@ -543,12 +638,18 @@
         ]
       },
       {
-        "say": "El nombre, el DNI o el mail los cambia la administración de tu barrio: pediselo a ellos.",
+        "say": "El nombre, el DNI, el mail o cualquier otro dato los cambia la administración de tu barrio: pediselo a ellos.",
         "chunk": 202,
         "quote": "Si necesitas modificar tu nombre, DNI, email, o algún otro dato, comunicate con la Administración de tu barrio."
       }
     ],
-    "tips": []
+    "tips": [
+      {
+        "say": "Si el mail registrado ya no lo usás, pedile a la administración que lo valide o lo actualice.",
+        "chunk": 194,
+        "quote": "será necesario que te pongas en contacto con la Administración de tu barrio para solicitarles el envío, o validar la dirección de mail que tenés registrada"
+      }
+    ]
   },
   {
     "id": "perfil-foto",
@@ -558,7 +659,8 @@
       "cambiar mi foto de perfil",
       "la foto que ve la guardia",
       "quiero cambiar la foto de la app",
-      "actualizar mi foto"
+      "actualizar mi foto",
+      "salgo mal en la foto de la guardia"
     ],
     "intro": "Se cambia desde Mi Perfil.",
     "steps": [
@@ -585,6 +687,11 @@
         "say": "Ojo: esa es la foto que ve la guardia, no la que se usa para el Face ID.",
         "chunk": 202,
         "quote": "Esta foto se visualiza en los accesos de la guardia. No es la que se utiliza para Face ID/Selfie ID."
+      },
+      {
+        "say": "Si lo que querés cambiar es la foto del Face ID, se hace en Selfie ID con Reiniciar empadronamiento.",
+        "chunk": 247,
+        "quote": "Seleccioná la opción \"Reiniciar empadronamiento\"."
       }
     ]
   },
@@ -593,7 +700,6 @@
     "module": "Mi perfil",
     "title": "Cerrar sesión o ver en qué celulares tengo la cuenta abierta",
     "ask": [
-      "cambié de celular",
       "cerrar sesión en el celular viejo",
       "como cierro sesión",
       "en qué dispositivos está abierta mi cuenta",
@@ -669,7 +775,10 @@
       "autorización permanente",
       "dejar autorizado al jardinero siempre",
       "que pueda entrar siempre sin autorizar cada vez",
-      "autorizar a la niñera de forma fija"
+      "autorizar a la niñera de forma fija",
+      "autorizacion sin fecha de vencimiento",
+      "dejar fija a la señora que limpia",
+      "autorisacion permanente para el pileteor"
     ],
     "intro": "Sí, se puede dejar fija. Así:",
     "steps": [
@@ -679,14 +788,14 @@
         "quote": "En la sección “Autorizo a”, buscá a la persona ingresando nombre o DNI."
       },
       {
-        "say": "Si no la tenés cargada, tocá Registrar nuevo contacto y completá sus datos.",
+        "say": "Si te sale Persona no encontrada, tocá Registrar nuevo contacto y completá sus datos.",
         "chunk": 208,
-        "quote": "En ese caso, presioná Registrar nuevo contacto."
+        "quote": "Si la persona no está registrada, el sistema mostrará el mensaje “Persona no encontrada”. En ese caso, presioná Registrar nuevo contacto."
       },
       {
-        "say": "Activá Autorización permanente: queda vigente sin fecha de vencimiento.",
+        "say": "Activá Autorización permanente: queda vigente sin vencimiento y no tenés que elegir fechas.",
         "chunk": 208,
-        "quote": "Si activás esta opción, la autorización quedará vigente de manera indefinida."
+        "quote": "Si activás esta opción, la autorización quedará vigente de manera indefinida. Al habilitarla, no será necesario seleccionar fechas de vigencia."
       },
       {
         "say": "Tocá Autorizar.",
@@ -696,9 +805,19 @@
     ],
     "tips": [
       {
+        "say": "Si querés que venga solo algunos días, en las opciones avanzadas podés elegir días específicos de ingreso.",
+        "chunk": 113,
+        "quote": "Definir días específicos de ingreso."
+      },
+      {
         "say": "Podés dejarle una nota a la guardia en Notas para la guardia.",
         "chunk": 208,
         "quote": "Permite agregar observaciones visibles para la guardia al momento del ingreso."
+      },
+      {
+        "say": "Si es un trabajador y el barrio te pide su seguro ART o antecedentes, los cargás vos en la Web de Residente, en Presentaciones de documentación.",
+        "chunk": 50,
+        "quote": "Al ingresar en la sección Presentaciones de documentación"
       }
     ],
     "video": {
@@ -709,15 +828,16 @@
   {
     "id": "autorizaciones-cancelar-renovar",
     "module": "Autorizaciones",
-    "title": "Cancelar o renovar una autorización de empresa",
+    "title": "Cancelar o renovar una autorización de empresa (delivery, remis, proveedor)",
     "ask": [
-      "cancelar una autorización",
-      "borrar una autorización que hice",
+      "cancelar la autorización del delivery",
+      "eliminar autorización de empresa",
       "se venció la autorización del delivery",
-      "renovar una autorización vencida",
-      "eliminar autorización de empresa"
+      "renovar la autorización del proveedor",
+      "volver a usar una autorizacion de remis vencida",
+      "borrar la autorizacion de la empresa de cable"
     ],
-    "intro": "Las dos cosas se hacen desde Ver autorizaciones e invitaciones.",
+    "intro": "Para las autorizaciones de empresa, las dos cosas se hacen desde Ver autorizaciones e invitaciones.",
     "steps": [
       {
         "say": "Entrá a Autorizaciones y tocá Ver autorizaciones e invitaciones.",
@@ -729,9 +849,9 @@
         ]
       },
       {
-        "say": "Para cancelarla: elegí la autorización y tocá Eliminar.",
+        "say": "Para cancelarla: elegí la autorización y tocá Eliminar. Desde ese momento ya no sirve para entrar.",
         "chunk": 209,
-        "quote": "Presioná la opción Eliminar."
+        "quote": "Una vez eliminada, la autorización dejará de estar disponible para el ingreso."
       },
       {
         "say": "Para volver a usar una vencida: elegila, cambiale la vigencia y tocá Guardar. No hace falta crear otra.",
@@ -739,7 +859,18 @@
         "quote": "Modificá la vigencia de la autorización."
       }
     ],
-    "tips": [],
+    "tips": [
+      {
+        "say": "Las de empresa las podés cancelar en cualquier momento.",
+        "chunk": 209,
+        "quote": "Las autorizaciones de empresas pueden cancelarse en cualquier momento."
+      },
+      {
+        "say": "Al guardar la nueva vigencia, vuelve a quedar disponible para el ingreso.",
+        "chunk": 209,
+        "quote": "Una vez actualizada la vigencia, la autorización volverá a quedar disponible para el ingreso."
+      }
+    ],
     "video": {
       "nombre": "autorizar-empresa",
       "titulo": "Autorizaciones de empresas"
@@ -748,15 +879,15 @@
   {
     "id": "selfie-consejos-foto",
     "module": "Selfie ID · autoempadronamiento",
-    "title": "Cómo sacar bien la foto de Selfie ID (si no te reconoce)",
+    "title": "Cómo sacar bien la foto de Selfie ID",
     "ask": [
-      "el face id no me reconoce",
-      "la cámara de la entrada no me reconoce",
-      "me rechazaron la foto del face id",
       "como saco bien la foto para el reconocimiento facial",
-      "no me abre con la cara"
+      "cómo me saco bien la selfie",
+      "puedo sacarme la foto con anteojos",
+      "qué fondo uso para la foto del face id",
+      "consejos para la foto de selfie id"
     ],
-    "intro": "Casi siempre es la foto. Fijate estos consejos y volvé a cargarla desde Selfie ID:",
+    "intro": "Si te pidieron rehacer la foto o la vas a volver a cargar, seguí estos consejos:",
     "steps": [
       {
         "say": "Sacala de frente, desde los hombros para arriba.",
@@ -781,14 +912,19 @@
     ],
     "tips": [
       {
-        "say": "Después la revisa la administración del barrio y te llega una notificación cuando la aprueban.",
+        "say": "Después la revisa el personal administrativo del barrio y te llega una notificación con el resultado.",
         "chunk": 197,
-        "quote": "Cuando se apruebe, recibirás una notificación a través de la app con el resultado."
+        "quote": "tu Selfie ID será revisado por el personal administrativo del barrio."
       },
       {
         "say": "Si no ves Selfie ID, tocá el + de abajo en la pantalla principal y activala.",
         "chunk": 197,
         "quote": "tocá el botón con el símbolo “+”, buscá la opción Selfie ID y activala."
+      },
+      {
+        "say": "Para cargar una foto nueva, en Selfie ID tocá Reiniciar empadronamiento.",
+        "chunk": 247,
+        "quote": "Seleccioná la opción \"Reiniciar empadronamiento\"."
       }
     ]
   },
@@ -799,7 +935,6 @@
     "ask": [
       "tengo lotes en dos barrios",
       "como cambio de barrio en la app",
-      "no veo mi otro lote",
       "mis lotes",
       "tengo casa en otro barrio"
     ],

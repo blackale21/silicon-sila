@@ -1,0 +1,863 @@
+[
+  {
+    "id": "selfie-id-no-encuentro",
+    "module": "Selfie ID · autoempadronamiento",
+    "title": "No encuentro Selfie ID en la app",
+    "ask": [
+      "no encuentro selfie id",
+      "dónde está Selfie ID",
+      "no me aparece el icono del face id",
+      "no tengo la opcion selfie",
+      "donde esta el selfi id en la app",
+      "no veo el boton para sacarme la foto del acceso",
+      "en mi app no figura face id"
+    ],
+    "intro": "Puede que solo esté oculto en tu pantalla de inicio.",
+    "steps": [
+      {
+        "say": "En la pantalla principal, andá a la parte de abajo y tocá el botón +.",
+        "chunk": 197,
+        "quote": "dirigite a la parte inferior de la pantalla principal, tocá el botón con el símbolo “+”"
+      },
+      {
+        "say": "Buscá la opción Selfie ID y activala.",
+        "chunk": 197,
+        "quote": "buscá la opción Selfie ID y activala."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Si no ves el inicio nuevo con el +, actualizá la app desde la tienda.",
+        "chunk": 131,
+        "quote": "para ver la nueva pantalla de inicio"
+      }
+    ]
+  },
+  {
+    "id": "face-id-necesito-usuario-primero",
+    "module": "Selfie ID · autoempadronamiento",
+    "title": "¿Puedo hacer el Face ID sin tener usuario en la app?",
+    "ask": [
+      "puedo hacer el face id sin usuario",
+      "todavia no tengo cuenta, como hago el face id",
+      "primero me registro o primero la selfie",
+      "me llego la invitacion, ahora que hago para entrar con la cara",
+      "ya cree mi contraseña y ahora",
+      "cuando hago el empadronamiento facial"
+    ],
+    "intro": "Primero necesitás tu usuario de la app.",
+    "steps": [
+      {
+        "say": "Primero completá tu registro en la app (con el mail de invitación).",
+        "chunk": 241,
+        "quote": "Una vez completes el registro en la app debes realizar el proceso de empadronamiento, para el ingreso por vías automáticas dentro del consorcio."
+      },
+      {
+        "say": "Después iniciá sesión y hacé tu Selfie ID.",
+        "chunk": 197,
+        "quote": "Iniciá sesión en la app"
+      }
+    ],
+    "tips": [
+      {
+        "say": "Si te inscribiste con el código QR del barrio, la selfie ya era uno de los pasos de esa inscripción.",
+        "chunk": 11,
+        "quote": "Tomate una foto tipo selfie para activar el acceso automático con reconocimiento facial (Face ID)."
+      }
+    ]
+  },
+  {
+    "id": "face-id-familiares",
+    "module": "Selfie ID · autoempadronamiento",
+    "title": "Face ID para mi familia o corresidentes",
+    "ask": [
+      "como hace mi hijo el face id",
+      "mi esposa tambien tiene que hacer la selfie",
+      "puedo cargar el face id de mi familia",
+      "le saco la selfie a mi hija desde mi celu?",
+      "face id para corresidentes",
+      "mi pareja quiere entrar con la cara"
+    ],
+    "intro": "Cada persona lo hace con su propio usuario.",
+    "steps": [
+      {
+        "say": "Primero tiene que estar cargado como corresidente y la administración tiene que mandarle la invitación para crear su usuario.",
+        "chunk": 235,
+        "quote": "Comunícate con Atención al Propietario de tu barrio para que validen la información y le envíe la invitación para crearse el usuario."
+      },
+      {
+        "say": "Con su usuario ya creado, entra a la app y hace su Face ID para usar los accesos automáticos.",
+        "chunk": 235,
+        "quote": "Una vez completado el registro con la invitación, debe entrar a la app y realizar el FACE ID, para el ingreso por vías automáticas."
+      }
+    ],
+    "tips": [
+      {
+        "say": "La foto que subís al cargar un corresidente es la de perfil, no la del Face ID.",
+        "chunk": 200,
+        "quote": "Subir una foto, será la foto de perfil (no es la foto de Face ID)."
+      }
+    ]
+  },
+  {
+    "id": "face-id-no-me-abre",
+    "module": "Selfie ID · autoempadronamiento",
+    "title": "El Face ID de la entrada no me reconoce",
+    "ask": [
+      "el face id no me reconoce",
+      "la cámara de la entrada no me reconoce",
+      "no me abre con la cara",
+      "el molinete no me reconoce la cara",
+      "el face id dejó de andar",
+      "antes entraba con la cara y ahora no",
+      "no me toma el reconocimiento facial en la barrera"
+    ],
+    "intro": "Hay un par de cosas que dicen los manuales; si ninguna es tu caso, te paso con la central.",
+    "steps": [
+      {
+        "say": "Primero fijate que te haya llegado la notificación de activación: el acceso con la cara arranca cuando aprueban tu solicitud y tu Selfie ID.",
+        "chunk": 14,
+        "quote": "Una vez aprobada la solicitud y confirmada la Selfie ID, el residente recibirá la notificación de activación para el acceso automático."
+      },
+      {
+        "say": "Si te avisaron que tu foto no sirve para que las terminales te reconozcan, te van a pedir que te registres de nuevo.",
+        "chunk": 143,
+        "quote": "En caso de que la foto no cumpla con los requisitos de identificación positiva en las terminales de Face id, se te pedirá que vuelvas a registrarte."
+      },
+      {
+        "say": "Para rehacerlo: entrá a Selfie ID y tocá Reiniciar empadronamiento.",
+        "chunk": 247,
+        "quote": "Seleccioná la opción \"Reiniciar empadronamiento\"."
+      },
+      {
+        "say": "Si tu llave de acceso se inactivó, solo la administración la puede reactivar: hablá con Atención al Propietario.",
+        "chunk": 243,
+        "quote": "la reactivación de la llave es un trámite que gestiona únicamente la Administración."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Cambiar la foto de perfil no cambia el Face ID.",
+        "chunk": 202,
+        "quote": "No es la que se utiliza para Face ID/Selfie ID."
+      }
+    ]
+  },
+  {
+    "id": "selfie-id-rechazada",
+    "module": "Selfie ID · autoempadronamiento",
+    "title": "Me rechazaron la Selfie ID",
+    "ask": [
+      "me rechazaron la selfie, qué hago",
+      "me rechazaron la foto del face id",
+      "selfie id denegada",
+      "me dice que la foto no cumple",
+      "me pidieron que me registre de nuevo en Selfie ID",
+      "me llego un mail que rechazaron mi foto"
+    ],
+    "intro": "Tranqui, se vuelve a cargar.",
+    "steps": [
+      {
+        "say": "Si la foto no sirve para las terminales, te piden que te registres de nuevo.",
+        "chunk": 143,
+        "quote": "se te pedirá que vuelvas a registrarte"
+      },
+      {
+        "say": "Entrá a Selfie ID y tocá Reiniciar empadronamiento.",
+        "chunk": 247,
+        "quote": "Seleccioná la opción \"Reiniciar empadronamiento\"."
+      },
+      {
+        "say": "Sacate la foto de frente, de los hombros para arriba, con fondo blanco o claro y sin sombras.",
+        "chunk": 197,
+        "quote": "Utilizá un fondo blanco o claro, evitando brillos y sombras."
+      },
+      {
+        "say": "Sin gorra ni anteojos, y con cara neutra.",
+        "chunk": 197,
+        "quote": "No utilices gorras, gafas u otros accesorios que cubran su rostro."
+      },
+      {
+        "say": "Si te lo pide, cargá el DNI de frente y dorso; la administración la revisa y te avisa por la app.",
+        "chunk": 247,
+        "quote": "Una vez completado el proceso, la administración revisará la foto y recibirás una notificación por la app en cuanto sea aprobada."
+      }
+    ],
+    "tips": [
+      {
+        "say": "La aprobación la maneja solo la administración del barrio.",
+        "chunk": 239,
+        "quote": "la aprobación del empadronamiento, así como cualquier otra gestión interna del consorcio, son gestionados exclusivamente por la Administración del barrio."
+      }
+    ]
+  },
+  {
+    "id": "autogestion-modificar-corresidente",
+    "module": "Autogestión: corresidentes e inquilinos",
+    "title": "Corregir los datos de un corresidente",
+    "ask": [
+      "quiero corregir los datos de mi corresidente",
+      "cargue mal el dni de mi hijo",
+      "cambiar el telefono de mi esposa en la app",
+      "editar un corresidente",
+      "modificar datos de un familiar",
+      "me equivoque al cargar a mi pareja"
+    ],
+    "intro": "Si tu barrio lo permite, lo editás vos desde Autogestión.",
+    "steps": [
+      {
+        "say": "Abrí Autogestión y entrá a la solapa Corresidentes.",
+        "chunk": 201,
+        "quote": "3 - En la solapa Corresidentes verás el listado actual de todos tus corresidentes."
+      },
+      {
+        "say": "Tocá el ícono de llaves azul de esa persona para modificar sus datos.",
+        "chunk": 201,
+        "quote": "4 - Haciendo clic en el ícono de llaves azul podrás modificar sus datos."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Editarlo depende de cómo lo configuró tu barrio; si no te deja, consultá con la administración.",
+        "chunk": 199,
+        "quote": "si la configuración del barrio lo permite, podrás modificarlos haciendo clic en el ícono de llaves"
+      }
+    ]
+  },
+  {
+    "id": "corresidente-no-recibe-invitacion",
+    "module": "Autogestión: corresidentes e inquilinos",
+    "title": "Cargué a un corresidente y no le llega la invitación",
+    "ask": [
+      "le cargue a mi hijo y no le llego nada",
+      "a mi esposa no le llega el mail de invitacion",
+      "mi corresidente no recibio el codigo",
+      "agregue a mi pareja y no puede entrar a la app",
+      "cuando le llega la invitacion a mi familiar",
+      "mi inquilino no recibio el mail"
+    ],
+    "intro": "La invitación la manda la administración, no sale sola al guardar.",
+    "steps": [
+      {
+        "say": "Después de crear el perfil, avisale a la administración de tu barrio para que le mande el mail de invitación.",
+        "chunk": 199,
+        "quote": "Una vez creado un perfil de corresidente, deberás informar a la Administración de tu barrio para que envíen por mail el correo de invitación"
+      },
+      {
+        "say": "Revisá que su mail esté bien cargado: en Corresidentes, tocá el ícono de llaves azul y mirá el campo Email.",
+        "chunk": 201,
+        "quote": "5 - En el campo Email, ingresar o modificar la dirección de correo."
+      },
+      {
+        "say": "Que revise la bandeja de entrada y también la carpeta de spam o correo no deseado.",
+        "chunk": 241,
+        "quote": "Te solicitamos revisar tu bandeja de entrada (y la carpeta de correo no deseado o spam)"
+      }
+    ],
+    "tips": [
+      {
+        "say": "Con los inquilinos es igual: la invitación la manda la administración cuando le avisás.",
+        "chunk": 199,
+        "quote": "Una vez creado un perfil de inquilino, deberás informar a la Administración de tu barrio para que envíen por mail el correo de invitación"
+      }
+    ]
+  },
+  {
+    "id": "autogestion-que-es",
+    "module": "Autogestión: corresidentes e inquilinos",
+    "title": "Qué puedo hacer en Autogestión",
+    "ask": [
+      "que es autogestion",
+      "para que sirve autogestión",
+      "que puedo cargar en autogestion",
+      "donde cargo a mi familia, autos y mascotas",
+      "no me aparecen todas las opciones en autogestion",
+      "autogestion no me muestra inquilinos"
+    ],
+    "intro": "Es el lugar para la info de tu unidad.",
+    "steps": [
+      {
+        "say": "En Autogestión ves la información de tu unidad funcional.",
+        "chunk": 198,
+        "quote": "En este módulo podrás ver toda la información sobre tu unidad funcional."
+      },
+      {
+        "say": "Tiene las solapas Corresidentes, Vehículos, Mascotas e Inquilinos; con el botón + agregás en cada una.",
+        "chunk": 198,
+        "quote": "3 - Verás las solapas de Corresidentes, Vehículos, Mascotas e Inquilinos"
+      }
+    ],
+    "tips": [
+      {
+        "say": "Según cómo lo configuró tu barrio, podés tener todas o solo algunas de estas opciones.",
+        "chunk": 198,
+        "quote": "De acuerdo a la configuración de tu barrio, podrás utilizar todas o algunas de las opciones de este módulo."
+      },
+      {
+        "say": "Si no ves el ícono Autogestión, tocá el + y elegilo de la lista.",
+        "chunk": 198,
+        "quote": "Si no aparece, tocá el icono más y selecciónalo de la lista."
+      }
+    ]
+  },
+  {
+    "id": "autorizaciones-invitacion-sin-datos",
+    "module": "Autorizaciones",
+    "title": "Mandar una invitación sin tener los datos de la visita",
+    "ask": [
+      "cómo hago una invitación por whatsapp",
+      "como creo una invitación para una visita",
+      "no tengo el dni de mi amigo, cómo lo invito",
+      "quiero invitar a varios amigos a casa",
+      "invitar gente a un cumple en casa",
+      "mandar un link para que la visita cargue sus datos",
+      "cuantas personas puedo invitar con una invitacion",
+      "como invito a alguien sin saber su dni",
+      "invitacion para un asado con 15 personas",
+      "hacer una invitasion"
+    ],
+    "intro": "Para eso está la opción ¿No tenés sus datos?, te explico.",
+    "steps": [
+      {
+        "say": "Entrá a Autorizaciones y elegí ¿No tenés sus datos?",
+        "chunk": 206,
+        "quote": "Permite generar una invitación general para compartir mediante WhatsApp u otros medios, sin necesidad de cargar previamente los datos de la persona invitada."
+      },
+      {
+        "say": "Primero definí durante qué período va a estar activa la invitación.",
+        "chunk": 207,
+        "quote": "Primero deberás definir durante qué período estará activa la invitación."
+      },
+      {
+        "say": "Elegí cuántas personas se pueden registrar con esa invitación: de 1 a 20.",
+        "chunk": 207,
+        "quote": "La app permite elegir entre 1 y 20 invitados."
+      },
+      {
+        "say": "Tocá Compartir y mandala por WhatsApp u otro medio.",
+        "chunk": 207,
+        "quote": "Una vez completada la configuración, presioná Compartir."
+      },
+      {
+        "say": "A tu invitado le llega el enlace y ahí completa él mismo sus datos para gestionar su ingreso.",
+        "chunk": 207,
+        "quote": "El invitado recibirá el enlace para completar sus datos y gestionar su ingreso."
+      }
+    ],
+    "tips": [
+      {
+        "say": "No hace falta que cargues antes el nombre ni el DNI de nadie.",
+        "chunk": 207,
+        "quote": "sin necesidad de cargar previamente su nombre o DNI"
+      }
+    ]
+  },
+  {
+    "id": "autorizaciones-empresa-delivery",
+    "module": "Autorizaciones",
+    "title": "Autorizar un delivery, un remis o un proveedor",
+    "ask": [
+      "como autorizo un delivery",
+      "autorizar un remis o un uber",
+      "viene un pedido y no se quien lo trae",
+      "autorizar al de rappi",
+      "como dejo autorizado al proveedor",
+      "autorizar una empresa de servicios",
+      "viene el tecnico de internet como lo autorizo",
+      "autorisar delivery pedidosya",
+      "autorizar flete"
+    ],
+    "intro": "Para eso está Autorizá empresas: sirve aunque no sepas quién va a venir.",
+    "steps": [
+      {
+        "say": "En Autorizaciones elegí Autorizá empresas.",
+        "chunk": 206,
+        "quote": "Permite autorizar ingresos asociados a empresas o servicios, como delivery, remis, proveedores u otros prestadores."
+      },
+      {
+        "say": "Elegí el proveedor de la lista.",
+        "chunk": 145,
+        "quote": "Elegir el proveedor de la lista de proveedores."
+      },
+      {
+        "say": "Elegí por cuánto tiempo vale el permiso.",
+        "chunk": 145,
+        "quote": "Seleccionar el plazo del permiso de Acceso dentro de la lista de vigencia."
+      },
+      {
+        "say": "Si querés, activá Cómo llegar para compartirle la ubicación.",
+        "chunk": 145,
+        "quote": "Seleccionar la opción de Como llegar en caso de que se desee compartir la ubicación con el proveedor."
+      },
+      {
+        "say": "Por último compartile la invitación al proveedor para que sepa cómo llegar a tu casa.",
+        "chunk": 145,
+        "quote": "Por ultimo podrás compartir la invitación con el proveedor para que sepa cómo llegar a tu unidad funcional."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Sirve justamente cuando sabés que viene una empresa o un delivery pero no quién va a ser la persona.",
+        "chunk": 144,
+        "quote": "estará ingresando una empresa, delivery pero no sabemos quién será esta persona"
+      },
+      {
+        "say": "Cuando la guardia le da ingreso, te llega el aviso.",
+        "chunk": 146,
+        "quote": "Al seleccionar la empresa correspondiente y generar el ingreso, el residente recibirá la notificación de acceso del proveedor."
+      },
+      {
+        "say": "La ves después en tu listado de autorizaciones, identificada por el proveedor.",
+        "chunk": 145,
+        "quote": "identificándola por el proveedor"
+      }
+    ]
+  },
+  {
+    "id": "autorizaciones-ver-mis-autorizaciones",
+    "module": "Autorizaciones",
+    "title": "Ver las autorizaciones e invitaciones que hice",
+    "ask": [
+      "donde veo las autorizaciones que hice",
+      "quiero ver a quien tengo autorizado",
+      "lista de mis autorizaciones",
+      "como se si la autorizacion quedo hecha",
+      "donde estan mis invitaciones",
+      "ver autorizaciones vigentes",
+      "no encuentro la autorisacion que cree"
+    ],
+    "intro": "Están todas juntas en un listado, te digo dónde.",
+    "steps": [
+      {
+        "say": "Entrá al módulo Autorizaciones.",
+        "chunk": 209,
+        "quote": "Ingresá al módulo Autorizaciones."
+      },
+      {
+        "say": "Tocá Ver autorizaciones e invitaciones.",
+        "chunk": 209,
+        "quote": "Seleccioná Ver autorizaciones e invitaciones."
+      },
+      {
+        "say": "Ahí buscás y tocás la que quieras revisar.",
+        "chunk": 209,
+        "quote": "Buscá y seleccioná la autorización que deseás cancelar."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Las de empresas aparecen identificadas por el nombre del proveedor.",
+        "chunk": 145,
+        "quote": "identificándola por el proveedor"
+      },
+      {
+        "say": "Si no ves Autorizaciones en el inicio, sumalo a tu panel: tocá + y después Configurá tu panel.",
+        "chunk": 130,
+        "quote": "En el panel de inicio, tocá + y luego Configurá tu panel."
+      }
+    ]
+  },
+  {
+    "id": "autorizaciones-aviso-cuando-entra",
+    "module": "Autorizaciones",
+    "title": "Enterarme cuando entra alguien que autoricé",
+    "ask": [
+      "me avisa cuando entra la visita",
+      "como se si ya entro el delivery",
+      "no me llego el aviso de que entró mi empleada",
+      "quiero saber a que hora entró el jardinero",
+      "me llega notificacion cuando pasa la guardia",
+      "como veo si mi visita ya llego",
+      "no me notifica cuando entran"
+    ],
+    "intro": "Sí, te enterás por notificación y también lo ves en Actividad.",
+    "steps": [
+      {
+        "say": "Cuando entra alguien, te llega una notificación que además te dice quién autorizó la visita.",
+        "chunk": 8,
+        "quote": "Cuando recibas la notificación push de un nuevo ingreso, ahora podrás ver quién autorizó la visita"
+      },
+      {
+        "say": "También lo podés revisar en Actividad: tocá el ingresante y ves quién lo autorizó y cómo entró.",
+        "chunk": 8,
+        "quote": "Hacé clic sobre un ingresante."
+      },
+      {
+        "say": "Si no te llegan esos avisos, en Mi Perfil > Configuración activá Notificarme Ingresos/Egresos.",
+        "chunk": 205,
+        "quote": "Activar Notificarme Ingresos/Egresos en caso de estar desactivado."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Aunque tengas los avisos apagados, los ingresos igual quedan guardados en Actividad.",
+        "chunk": 203,
+        "quote": "Aunque no recibas las notificaciones, los registros de actividad se mantienen en el módulo Actividad siempre que necesites consultarlos."
+      },
+      {
+        "say": "Si lo autorizaste por el timbre virtual, te avisa cuando la persona pasa por el control de acceso.",
+        "chunk": 158,
+        "quote": "Una vez confirmada la autorización, recibirás una notificación cuando la persona haya pasado por el control de acceso."
+      }
+    ]
+  },
+  {
+    "id": "perfil-configuracion-privacidad",
+    "module": "Mi perfil",
+    "title": "Que la guardia no vea mi celular o dejar de recibir mails",
+    "ask": [
+      "no quiero que la guardia vea mi celular",
+      "la guardia tiene mi numero, como lo oculto",
+      "dejar de recibir mails de silicon access",
+      "me llegan muchos correos del barrio, como los saco",
+      "ocultar mi telefono a la guardia",
+      "como desactivo las comunicaciones por mail",
+      "quiero que la guardia pueda ver mi cel"
+    ],
+    "intro": "Las dos cosas las manejás vos desde Mi Perfil.",
+    "steps": [
+      {
+        "say": "Entrá a Mi Perfil y abrí Configuración.",
+        "chunk": 205,
+        "quote": "2 - Abrir ícono Mi Perfil 3 - Abrir Configuración"
+      },
+      {
+        "say": "Ahí activás o desactivás que la guardia vea tu número de celular.",
+        "chunk": 203,
+        "quote": "Activar o desactivar la posibilidad de que la guardia vea tu numero de celular."
+      },
+      {
+        "say": "Para los correos: en Mi Perfil, en Mis Datos, podés activar o desactivar las comunicaciones que te llegan por mail.",
+        "chunk": 202,
+        "quote": "Podrás activar o desactivar las comunicaciones enviadas por mail mediante Silicon Access."
+      }
+    ],
+    "tips": []
+  },
+  {
+    "id": "acceso-iniciar-sesion",
+    "module": "Acceso y contraseña",
+    "title": "Iniciar sesión en la app (ya tengo usuario)",
+    "ask": [
+      "cómo inicio sesión en la app",
+      "cómo me logueo",
+      "como entro a la app si ya tengo cuenta",
+      "no se como loguearme",
+      "donde pongo usuario y contraseña",
+      "como ingreso a silicon",
+      "kiero entrar a la app y no se como"
+    ],
+    "intro": "Si ya tenés usuario, es así:",
+    "steps": [
+      {
+        "say": "Si no tenés la app, bajá Silicon Access desde la tienda de aplicaciones de tu celular.",
+        "chunk": 183,
+        "quote": "1 - En caso de no tenerla instalada, descargá la App Silicon Access desde tu tienda de aplicaciones."
+      },
+      {
+        "say": "Abrila y elegí Ya tengo una cuenta.",
+        "chunk": 183,
+        "quote": "2 - Una vez instalada, abrila y elegí la opción Ya tengo una cuenta."
+      },
+      {
+        "say": "Poné tu usuario: puede ser tu correo electrónico o tu DNI.",
+        "chunk": 187,
+        "quote": "Usuario: tu correo electrónico o DNI"
+      },
+      {
+        "say": "Poné tu contraseña, la que elegiste al darte de alta.",
+        "chunk": 187,
+        "quote": "Contraseña: la que elegiste al darte de alta en la app."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Si en tu pantalla el botón dice Iniciar sesión, es ese mismo.",
+        "chunk": 185,
+        "quote": "2 - En la pantalla principal, presiona Iniciar sesión."
+      },
+      {
+        "say": "Si te sale que no puede iniciar sesión con las credenciales proporcionadas, recuperá la clave con ¿No recordás tu contraseña?",
+        "chunk": 183,
+        "quote": "Si no recordás tu clave, o te aparece el mensaje “No puede iniciar sesión con las credenciales proporcionadas”, podés recuperarla"
+      },
+      {
+        "say": "Con el mismo usuario y clave también entrás desde la compu, en web.silicon-access.com.",
+        "chunk": 191,
+        "quote": "usando el mismo usuario y clave para tener una versión simplificada de las funcionalidades de la App. http://web.silicon-access.com"
+      }
+    ]
+  },
+  {
+    "id": "acceso-celular-nuevo",
+    "module": "Acceso y contraseña",
+    "title": "Cambié de celular: entrar en el teléfono nuevo",
+    "ask": [
+      "cambié de celular",
+      "tengo celu nuevo como entro a la app",
+      "se me rompió el teléfono y tengo otro",
+      "tengo que registrarme de nuevo si cambie el celular",
+      "me robaron el celular",
+      "instalé la app en el telefono nuevo y no se que poner",
+      "cambié de teléfono y tengo que entrar de nuevo"
+    ],
+    "intro": "No hace falta registrarte de nuevo si ya tenías usuario. Hacé así:",
+    "steps": [
+      {
+        "say": "En el celular nuevo bajá la app Silicon Access desde la tienda de aplicaciones.",
+        "chunk": 189,
+        "quote": "1 - Descargá la App “Silicon Access” desde tu tienda de aplicaciones."
+      },
+      {
+        "say": "Abrila y elegí Ya tengo una cuenta.",
+        "chunk": 189,
+        "quote": "2 - Abrila y elegí la opción \"Ya tengo una cuenta\"."
+      },
+      {
+        "say": "Entrá con tu usuario y tu contraseña de siempre.",
+        "chunk": 183,
+        "quote": "3 - Ingresá tu usuario. 4 - Colocá tu contraseña."
+      },
+      {
+        "say": "Ya adentro, en Mi Perfil, Mis Dispositivos, ves dónde tenés la sesión abierta y podés cerrar la del celular viejo.",
+        "chunk": 203,
+        "quote": "Podrás ver una lista de las sesiones activas de tu usuario, tanto de celulares como de navegadores, y podrás cerrarlas en caso de ser necesario"
+      }
+    ],
+    "tips": [
+      {
+        "say": "En el celular nuevo fijate que esté activa la opción Deseo recibir avisos de Timbre Virtual en este dispositivo; si no, el timbre no te suena.",
+        "chunk": 159,
+        "quote": "Si esta opción está desactivada, el timbre no sonará en tu teléfono."
+      },
+      {
+        "say": "Si no te acordás la contraseña, recuperala con ¿No recordás tu contraseña? en la pantalla de inicio de sesión.",
+        "chunk": 185,
+        "quote": "selecciona la opción ¿No recordás tu contraseña?."
+      }
+    ]
+  },
+  {
+    "id": "acceso-app-pide-huella",
+    "module": "Acceso y contraseña",
+    "title": "La app me pide huella, Face ID o patrón para abrirse",
+    "ask": [
+      "la app me pide la huella",
+      "me pide face id para abrir la app",
+      "no puedo abrir la app me pide patron",
+      "como saco la huella de la app",
+      "quiero que la app no me pida autenticacion",
+      "me pide desbloquear para entrar a silicon"
+    ],
+    "intro": "Eso es el desbloqueo del celular para abrir la app (no es el Face ID de la entrada del barrio). Te cuento:",
+    "steps": [
+      {
+        "say": "Es una seguridad extra que se activa al abrir la app, con el método de tu celular: huella, Face ID, patrón.",
+        "chunk": 203,
+        "quote": "Requerir autenticación es una medida extra de seguridad, que activa una segunda capa de autenticación al querer abrir la App Silicon Access."
+      },
+      {
+        "say": "La activás o la sacás cuando quieras desde Mi perfil, Configuración, Desbloquear app con autenticación.",
+        "chunk": 160,
+        "quote": "Podés cambiar esta configuración en cualquier momento desde: Mi perfil Configuración Desbloquear app con autenticación."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Si tu barrio usa Timbre Virtual, sin ese desbloqueo atendés los llamados más rápido.",
+        "chunk": 160,
+        "quote": "puede ser más práctico no activar el desbloqueo mediante autenticación, para responder los llamados más rápido"
+      }
+    ]
+  },
+  {
+    "id": "invitacion-y-registracion-me-cargo-un-familiar",
+    "module": "Invitación y registración",
+    "title": "Me cargó un familiar como corresidente o inquilino: cómo activo mi usuario",
+    "ask": [
+      "mi marido me cargó como corresidente y no puedo entrar",
+      "soy inquilino como me hago el usuario",
+      "me agregaron en autogestión y ahora qué",
+      "mi viejo me sumó al lote, cómo entro a la app",
+      "soy corresidente y no tengo usuario",
+      "cual es mi usuario si me cargo mi esposa"
+    ],
+    "intro": "Cuando te carga otro residente, falta un paso de la administración. Te explico:",
+    "steps": [
+      {
+        "say": "Después de que te cargan, la administración del barrio tiene que validar los datos y mandarte por mail la invitación.",
+        "chunk": 200,
+        "quote": "deberás comunicarte con la administración de tu barrio para validar la información y solicitarles el envío del código de validación."
+      },
+      {
+        "say": "Esa invitación llega al mail que cargaron para vos, y ese mail va a ser tu usuario.",
+        "chunk": 200,
+        "quote": "Ingresá un email válido. A este email se le enviará el código de validación, y será el usuario de acceso."
+      },
+      {
+        "say": "Con el código del mail, abrí la app, elegí Primera vez que entro y seguí los pasos con tu DNI.",
+        "chunk": 193,
+        "quote": "2 - Seleccionar la opción \"Primera vez que entro\" 3 - Ingresa tu DNI (sin puntos ni espacios)"
+      },
+      {
+        "say": "Ya con usuario, hacé el Face ID desde la app para entrar por las vías automáticas.",
+        "chunk": 235,
+        "quote": "Una vez completado el registro con la invitación, debe entrar a la app y realizar el FACE ID, para el ingreso por vías automáticas."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Revisá también la carpeta de correo no deseado o spam.",
+        "chunk": 241,
+        "quote": "Te solicitamos revisar tu bandeja de entrada (y la carpeta de correo no deseado o spam)"
+      },
+      {
+        "say": "Si el mail quedó mal cargado, quien te cargó lo corrige en Autogestión, Corresidentes, con el ícono de llaves azul.",
+        "chunk": 201,
+        "quote": "4 - Haciendo clic en el ícono de llaves azul podrás modificar sus datos."
+      },
+      {
+        "say": "Si en vez del código la pantalla te pide tu DNI y tu correo, completalos: el sistema te guía para crear la contraseña.",
+        "chunk": 98,
+        "quote": "ingresar por la opción “Primera vez” e indicar su DNI y correo electrónico"
+      }
+    ]
+  },
+  {
+    "id": "invitacion-y-registracion-link-de-visita",
+    "module": "Invitación y registración",
+    "title": "Me mandaron un link de invitación para ir de visita",
+    "ask": [
+      "me mandaron una invitacion por whatsapp para ir al barrio",
+      "soy visita y me llego un link",
+      "un amigo me invitó, tengo que bajar la app?",
+      "me pasaron un link para completar mis datos",
+      "la invitación que me mandaron no me deja completar",
+      "voy de visita y me mandaron un enlace"
+    ],
+    "intro": "Esa es una invitación de visita que arma un vecino (no es el alta como residente). Así funciona:",
+    "steps": [
+      {
+        "say": "Abrí el enlace y completá tus propios datos.",
+        "chunk": 207,
+        "quote": "La persona invitada podrá completar sus propios datos al recibir el enlace de invitación."
+      },
+      {
+        "say": "Con eso se gestiona tu ingreso al barrio.",
+        "chunk": 207,
+        "quote": "El invitado recibirá el enlace para completar sus datos y gestionar su ingreso."
+      }
+    ],
+    "tips": [
+      {
+        "say": "La invitación tiene un período activo y un cupo de personas que elige el vecino; si no te deja completar, pedile que la revise.",
+        "chunk": 207,
+        "quote": "Primero deberás definir durante qué período estará activa la invitación. Seleccioná cuántas personas podrán registrarse utilizando esa invitación."
+      }
+    ]
+  },
+  {
+    "id": "acceso-face-id-entrada",
+    "module": "Selfie ID · autoempadronamiento",
+    "title": "Entrar al barrio con la cara (Face ID): qué necesito",
+    "ask": [
+      "como hago para entrar con la cara al barrio",
+      "quiero usar el face id de la entrada",
+      "como funciona el reconocimiento facial del acceso",
+      "que tengo que hacer para que la barrera me reconozca",
+      "se puede entrar sin tarjeta con la cara",
+      "como me empadrono para el facial",
+      "qué es el face id del barrio",
+      "cómo funcionan los accesos automáticos",
+      "como uso el reconocimiento facial en la entrada",
+      "para que sirve el selfie id",
+      "el face id es lo mismo que el de mi iphone",
+      "se puede entrar con la cara al barrio",
+      "como funciona lo de la camara de la entrada"
+    ],
+    "intro": "Te cuento cómo funciona y qué tenés que hacer:",
+    "steps": [
+      {
+        "say": "Los equipos de reconocimiento facial de los accesos usan una imagen de tu cara para identificarte y habilitarte la entrada o la salida.",
+        "chunk": 196,
+        "quote": "Los equipos de reconocimiento facial que están instalados en los accesos a tu barrio, utilizan una imagen de tu rostro para poder identificarte y habilitar el ingreso o egreso."
+      },
+      {
+        "say": "Esa imagen la cargás vos desde la app (empadronamiento), así que primero necesitás tener tu usuario.",
+        "chunk": 241,
+        "quote": "Una vez completes el registro en la app debes realizar el proceso de empadronamiento, para el ingreso por vías automáticas dentro del consorcio."
+      },
+      {
+        "say": "Iniciá sesión y entrá a Selfie ID; si no lo ves, tocá el + de abajo en la pantalla principal y activalo.",
+        "chunk": 197,
+        "quote": "Si no lo encontrás, dirigite a la parte inferior de la pantalla principal, tocá el botón con el símbolo “+”, buscá la opción Selfie ID y activala."
+      },
+      {
+        "say": "Cuando la administración la aprueba, te llega la notificación de activación del acceso automático.",
+        "chunk": 14,
+        "quote": "Una vez aprobada la solicitud y confirmada la Selfie ID, el residente recibirá la notificación de activación para el acceso automático."
+      }
+    ],
+    "tips": [
+      {
+        "say": "Esa foto es tu llave de acceso: sacala bien, de frente y sin gorra ni anteojos.",
+        "chunk": 197,
+        "quote": "No utilices gorras, gafas u otros accesorios que cubran su rostro."
+      },
+      {
+        "say": "La foto de perfil no es la del Face ID: son distintas.",
+        "chunk": 202,
+        "quote": "No es la que se utiliza para Face ID/Selfie ID."
+      },
+      {
+        "say": "No es lo mismo que el Face ID o la huella de tu celular para abrir la app: eso es otra cosa y se configura en Mi perfil.",
+        "chunk": 26,
+        "quote": "podrás activar la autenticación según el método de tu dispositivo (huella digital, Face ID, patrón, etc.)"
+      }
+    ]
+  },
+  {
+    "id": "autorizaciones-visita-no-figura",
+    "module": "Autorizaciones",
+    "title": "Mi visita llegó y en la guardia no figura",
+    "ask": [
+      "mi visita llegó y en la guardia no figura",
+      "la guardia dice que mi visita no está autorizada",
+      "autoricé a alguien y no lo dejan pasar",
+      "no aparece mi visita en la lista de la guardia",
+      "le hice la autorizacion y en la guardia no la encuentran",
+      "el delivery no figura en la guardia",
+      "mi empleada no está en la lista"
+    ],
+    "intro": "Revisemos lo que podés ver desde tu app:",
+    "steps": [
+      {
+        "say": "Entrá a Autorizaciones y tocá Ver autorizaciones e invitaciones: fijate que esté cargada.",
+        "chunk": 209,
+        "quote": "Seleccioná Ver autorizaciones e invitaciones."
+      },
+      {
+        "say": "Si es una autorización de empresa que venció, no hace falta crear otra: abrila, cambiá la vigencia y guardá.",
+        "chunk": 209,
+        "quote": "Si una autorización de empresa ya venció, no es necesario crear una nueva."
+      },
+      {
+        "say": "Si no tiene autorización, cuando la visita llega te puede sonar el Timbre Virtual en la app: ahí la autorizás o la rechazás.",
+        "chunk": 157,
+        "quote": "Cuando una visita llega a tu consorcio, recibirás un llamado desde la App, identificado como “Llamado de Guardia”, con toda la información necesaria para autorizar o rechazar el ingreso desde tu celular"
+      }
+    ],
+    "tips": [
+      {
+        "say": "Para alguien que viene seguido, podés dejar la autorización permanente.",
+        "chunk": 208,
+        "quote": "Si activás esta opción, la autorización quedará vigente de manera indefinida."
+      },
+      {
+        "say": "Si arriba en la app ves el aviso de barrio sin conexión, las autorizaciones pueden estar afectadas por un rato.",
+        "chunk": 16,
+        "quote": "Timbre Virtual • Estoy Llegando • Autorizaciones e Invitaciones"
+      }
+    ]
+  }
+]

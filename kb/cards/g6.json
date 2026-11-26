@@ -752,7 +752,7 @@
         "quote": "(tene en cuenta que deben mayor de 18 años, caso contrario consultar con atención al propietario)"
       },
       {
-        "say": "Después la administración valida y le manda la invitación para crear su usuario.",
+        "say": "Después comunicate con Atención al Propietario para que validen los datos y le manden la invitación para crear su usuario.",
         "chunk": 235,
         "quote": "Comunícate con Atención al Propietario de tu barrio para que validen la información y le envíe la invitación para crearse el usuario."
       },
@@ -764,51 +764,14 @@
     ],
     "tips": [
       {
-        "say": "Si no te deja agregar, es que tu barrio tiene la autogestión apagada: eso lo maneja Atención al Propietario.",
+        "say": "Si no ves Autogestión, tocá el + de la pantalla principal y elegilo de la lista.",
+        "chunk": 198,
+        "quote": "Si no aparece, tocá el icono más y selecciónalo de la lista."
+      },
+      {
+        "say": "Si aun así no te deja agregar, puede que la autogestión esté deshabilitada en tu barrio; en ese caso lo gestiona Atención al Propietario.",
         "chunk": 236,
         "quote": "Esta gestión corresponde realizarla a través de Atención al Propietario."
-      }
-    ]
-  },
-  {
-    "id": "seguros-web-residente",
-    "module": "Autogestión de documentación",
-    "title": "Cargar seguros o antecedentes desde la Web de Residente",
-    "ask": [
-      "donde cargo el seguro de mi empleada",
-      "subir la ART de un trabajador",
-      "cargar antecedentes penales",
-      "presentar documentación de seguros",
-      "nueva presentación de seguro"
-    ],
-    "intro": "Eso se carga desde la Web de Residente:",
-    "steps": [
-      {
-        "say": "Entrá a web.silicon-access.com/login con tu usuario.",
-        "chunk": 237,
-        "quote": "debes ingresar a la Web Residente a través del siguiente enlace: web.silicon-access.com/login"
-      },
-      {
-        "say": "Andá a Presentaciones de documentación.",
-        "chunk": 237,
-        "quote": "1. Dirígete al módulo Presentaciones de documentación."
-      },
-      {
-        "say": "Elegí Seguros ART y tocá Nueva presentación.",
-        "chunk": 237,
-        "quote": "2. Selecciona la opción Seguros ART y luego haz clic en Nueva presentación."
-      },
-      {
-        "say": "Completá los campos y subí lo que te pide.",
-        "chunk": 237,
-        "quote": "3. Completa todos los campos solicitados y subi la información requerida."
-      }
-    ],
-    "tips": [
-      {
-        "say": "Después la revisa y la aprueba la administración del barrio.",
-        "chunk": 237,
-        "quote": "la administración del consorcio se encargará de revisarla y aprobarla."
       }
     ]
   },
@@ -851,21 +814,21 @@
     "ask": [
       "mi llave de acceso no funciona",
       "se me inactivó la llave",
-      "no me abre la barrera con mi tarjeta",
       "me dieron de baja el acceso",
-      "mi tag no anda"
+      "mi llave quedó inactiva",
+      "me inactivaron el acceso al barrio"
     ],
-    "intro": "Eso suele pasar cuando la llave estaba vinculada a un lote:",
+    "intro": "Te cuento lo que dicen los manuales sobre las llaves de acceso:",
     "steps": [
       {
-        "say": "Si la llave se inactivó, puede ser porque estaba vinculada al lote.",
+        "say": "Una llave de acceso se puede inactivar, por ejemplo cuando estaba vinculada a un lote. Desde acá no puedo ver tu caso.",
         "chunk": 243,
         "quote": "tu llave de acceso se inactivó debido a que estaba vinculada al lote."
       },
       {
-        "say": "Reactivarla lo hace solo la administración: hablá con Atención al Propietario de tu barrio.",
+        "say": "Si creés que es un error, hablá con Atención al Propietario de tu barrio: la reactivación la gestiona solo la administración.",
         "chunk": 243,
-        "quote": "la reactivación de la llave es un trámite que gestiona únicamente la Administración."
+        "quote": "Si consideras que se trata de un error, debes comunicarte directamente con el área de Atención al Propietario del consorcio."
       }
     ],
     "tips": []
@@ -904,9 +867,13 @@
       "compré otro lote y no lo veo",
       "vincular un lote nuevo",
       "no me figura mi lote",
-      "tengo un lote nuevo"
+      "tengo un lote nuevo",
+      "no veo mi otro lote",
+      "me mude de lote y sigue el viejo",
+      "agregar un lote a mi cuenta",
+      "no me aparese el lote"
     ],
-    "intro": "El lote lo vincula la administración:",
+    "intro": "El lote lo vincula la administración del barrio.",
     "steps": [
       {
         "say": "Pedile a Atención al Propietario de tu barrio que valide y vincule el lote a tu usuario.",
@@ -919,7 +886,18 @@
         "quote": "Recorda que siempre debes brindarles el mismo mail"
       }
     ],
-    "tips": []
+    "tips": [
+      {
+        "say": "Si es en otro barrio y ya tenés usuario, te llega un correo de vinculación y el barrio nuevo aparece en Mis Lotes.",
+        "chunk": 99,
+        "quote": "recibirá un correo de vinculación a su cuenta existente"
+      },
+      {
+        "say": "Si te inscribiste con el QR, los lotes que elegiste los tiene que aprobar la administración.",
+        "chunk": 11,
+        "quote": "Esta información deberá ser aprobada por la administración."
+      }
+    ]
   },
   {
     "id": "vehiculo-eliminar",
@@ -929,7 +907,9 @@
       "quiero borrar un auto",
       "eliminar un vehículo",
       "vendí el auto como lo saco",
-      "sacar una patente de la app"
+      "sacar una patente de la app",
+      "dar de baja el auto viejo",
+      "borar la camioneta que ya no tengo"
     ],
     "intro": "Se borra desde Autogestión:",
     "steps": [
@@ -939,12 +919,23 @@
         "quote": "2. Selecciona la opción Vehículos."
       },
       {
-        "say": "Tocá el auto que querés sacar y después Eliminar.",
+        "say": "Tocá el auto que querés sacar.",
+        "chunk": 246,
+        "quote": "3. Haz clic sobre el auto que deseas eliminar."
+      },
+      {
+        "say": "Tocá Eliminar.",
         "chunk": 246,
         "quote": "4. Presiona la opción Eliminar."
       }
     ],
-    "tips": []
+    "tips": [
+      {
+        "say": "Listo: ya no debería figurar en tu lista de autos.",
+        "chunk": 246,
+        "quote": "el vehículo ya no debería figurar en tu lista de autos registrados"
+      }
+    ]
   },
   {
     "id": "reiniciar-empadronamiento",
@@ -954,8 +945,9 @@
       "quiero volver a sacar la foto del face id",
       "reiniciar empadronamiento",
       "rehacer el face id",
-      "el face id dejó de reconocerme",
-      "cambiar la foto del reconocimiento facial"
+      "cambiar la foto del reconocimiento facial",
+      "quiero volver a hacer el face id",
+      "me equivoqué en la foto del face id"
     ],
     "intro": "Se puede rehacer desde la app:",
     "steps": [
@@ -991,14 +983,8 @@
       "autorizacion",
       "como autorizo a alguien",
       "quiero autorizar una visita",
-      "como hago una invitación por whatsapp",
-      "autorizar un delivery o un remis",
-      "no tengo los datos de la visita",
-      "no puedo armar una invitación",
-      "como creo una invitación para una visita",
-      "hacer una invitación",
-      "no me deja crear la invitación",
-      "mandar una invitación a un amigo"
+      "qué opciones tengo para autorizar",
+      "cuáles son las formas de autorizar"
     ],
     "intro": "En Autorizaciones tenés tres caminos, según lo que necesites:",
     "steps": [

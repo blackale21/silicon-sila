@@ -2,14 +2,14 @@
   {
     "id": "invitacion-y-registracion-registrarme-con-qr",
     "module": "Invitación y registración",
-    "title": "Registrarme en el barrio con el código QR",
+    "title": "Registrarme como residente con el QR de empadronamiento",
     "ask": [
       "cómo me registro en la app del barrio",
       "me pasaron un QR para inscribirme, qué hago",
-      "cómo me empadrono como residente",
       "quiero darme de alta en Silicon Access",
       "qué pasos tengo que hacer para inscribirme",
-      "escaneé el QR y no sé qué completar"
+      "escaneé el QR y no sé qué completar",
+      "cómo me inscribo con el QR del barrio"
     ],
     "intro": "Te cuento, es todo desde el celu y son pocos pasos.",
     "steps": [
@@ -42,7 +42,7 @@
         "quote": "Tomate una foto tipo selfie para activar el acceso automático con reconocimiento facial (Face ID)."
       },
       {
-        "say": "Cargá tus vehículos, que también forman parte de la inscripción.",
+        "say": "Si tenés vehículos, también los podés cargar acá.",
         "chunk": 12,
         "quote": "se permite la registración de los vehículos de las personas que se inscriben"
       },
@@ -72,6 +72,16 @@
         "say": "La foto del documento se usa solo para validarte y se borra sola cuando aprueban la solicitud.",
         "chunk": 12,
         "quote": "El sistema la utilizará solo para validar tu información y la eliminará automáticamente una vez aprobada la solicitud."
+      },
+      {
+        "say": "Este QR es el de la campaña de empadronamiento de tu barrio. Si no tenés QR, el alta la hace la administración mandándote la invitación por mail.",
+        "chunk": 97,
+        "quote": "Cuando desde la Web de Administración se envía la invitación a un residente"
+      },
+      {
+        "say": "Los lotes y la relación que indicaste los tiene que aprobar la administración.",
+        "chunk": 11,
+        "quote": "Esta información deberá ser aprobada por la administración."
       }
     ]
   },
@@ -85,7 +95,8 @@
       "cómo registro a mi familia después de inscribirme",
       "cuándo voy a poder entrar a la app",
       "tengo que crear usuario después de inscribirme",
-      "cómo cargo mis mascotas y el resto de la familia"
+      "cómo cargo mis mascotas y el resto de la familia",
+      "me inscribí con el QR, cómo sumo a mi familia"
     ],
     "intro": "Bien, ya hiciste lo más largo. Te cuento cómo sigue.",
     "steps": [
@@ -133,8 +144,6 @@
     "ask": [
       "me llegó un mail de invitación de Silicon Access, qué hago",
       "cómo activo mi cuenta con el mail que me mandaron",
-      "dónde pongo el código de 6 dígitos",
-      "cuál es mi usuario",
       "la administración me invitó, cómo entro",
       "cómo creo mi contraseña"
     ],
@@ -172,6 +181,26 @@
         "say": "Ya no hace falta el código de 6 dígitos.",
         "chunk": 97,
         "quote": "En este nuevo proceso ya no se utiliza el código alfanumérico de 6 dígitos."
+      },
+      {
+        "say": "Si no encontrás el mail, buscalo también en correo no deseado o spam.",
+        "chunk": 241,
+        "quote": "Te solicitamos revisar tu bandeja de entrada (y la carpeta de correo no deseado o spam) para acceder al enlace recibido y completar el proceso de registro."
+      },
+      {
+        "say": "Después podés entrar a la app con Ya tengo una cuenta, tu DNI y la contraseña que creaste.",
+        "chunk": 98,
+        "quote": "seleccionando “Ya tengo una cuenta” e ingresando su usuario (DNI) y la contraseña creada"
+      },
+      {
+        "say": "Para entrar al barrio con la cara, después hacé el empadronamiento (Selfie ID) desde la app.",
+        "chunk": 241,
+        "quote": "Una vez completes el registro en la app debes realizar el proceso de empadronamiento, para el ingreso por vías automáticas dentro del consorcio."
+      },
+      {
+        "say": "Si tenías un código o una invitación vieja, entrá por Primera vez con tu DNI y tu correo.",
+        "chunk": 98,
+        "quote": "Si el residente ya tenía un código de verificación o una invitación previa también simplificamos este escenario."
       }
     ]
   },
@@ -182,7 +211,6 @@
     "ask": [
       "ya me registré en la web, cómo entro a la app",
       "cómo inicio sesión en el celular",
-      "qué pongo de usuario en la app",
       "no sé cómo loguearme en la aplicación",
       "dónde pongo mi DNI y contraseña en la app"
     ],
@@ -270,6 +298,13 @@
         "chunk": 99,
         "quote": "visualizará el nuevo consorcio dentro de la sección Mis Lotes."
       }
+    ],
+    "tips": [
+      {
+        "say": "Si el barrio nuevo no te aparece, pedile a Atención al Propietario que vincule el lote, y dales siempre el mismo mail.",
+        "chunk": 245,
+        "quote": "Recorda que siempre debes brindarles el mismo mail para así poder visualizar todos tus Barrios/Lotes dentro de la app Silicon Access."
+      }
     ]
   },
   {
@@ -279,15 +314,22 @@
     "ask": [
       "cómo cargo mi foto para el Face ID",
       "quiero entrar al barrio con reconocimiento facial",
-      "dónde está Selfie ID",
       "cómo me saco la selfie para el acceso",
       "cómo me empadrono en las terminales de Face ID",
-      "quiero activar el ingreso con la cara"
+      "quiero activar el ingreso con la cara",
+      "como ago el feis aidi",
+      "pasos para el selfie id",
+      "quiero entrar sin tarjeta con la cara"
     ],
-    "intro": "Buenísimo, son tres pasos nada más.",
+    "intro": "Se hace desde la app, te paso los pasos.",
     "steps": [
       {
-        "say": "Entrá al menú Selfie ID de la app.",
+        "say": "Iniciá sesión en la app.",
+        "chunk": 197,
+        "quote": "Iniciá sesión en la app"
+      },
+      {
+        "say": "Entrá a Selfie ID.",
         "chunk": 143,
         "quote": "Ingresa al Menú Selfie ID.",
         "mark": [
@@ -295,34 +337,54 @@
         ]
       },
       {
-        "say": "Seguí las indicaciones que te muestra la pantalla.",
+        "say": "Sacate la foto bien centrada; confirmala o volvé a sacarla hasta que te convenza.",
         "chunk": 143,
-        "quote": "Seguí las Indicaciones para lograr un autoempadronamiento exitoso."
-      },
-      {
-        "say": "Sacate la foto bien centrada; confirmala o volvé a sacarla hasta que te guste.",
-        "chunk": 143,
-        "quote": "Tomate la foto bien centrada y confirmala o volvé a tomarla hasta estar conforme."
-      },
-      {
-        "say": "Si te lo pide, subí un documento que acredite tu identidad.",
-        "chunk": 143,
-        "quote": "Se pedirá para completar la registración, un documento que acredite tu identidad.",
+        "quote": "Tomate la foto bien centrada y confirmala o volvé a tomarla hasta estar conforme.",
         "mark": [
           "Sacar foto"
         ]
       },
       {
-        "say": "Después te llega una notificación cuando aprueben tu solicitud.",
-        "chunk": 143,
-        "quote": "Recibirás una notificación cuando tu solicitud haya sido aprobada"
+        "say": "Si tu barrio lo pide, la app te va a pedir fotos de tu DNI, de frente y de dorso.",
+        "chunk": 197,
+        "quote": "el sistema te pedirá imágenes de tu DNI (frente y dorso) si la configuración del barrio lo requiere."
+      },
+      {
+        "say": "Enviá la solicitud.",
+        "chunk": 197,
+        "quote": "Enviá la solicitud"
+      },
+      {
+        "say": "La revisa el personal administrativo del barrio y te llega una notificación por la app con el resultado.",
+        "chunk": 197,
+        "quote": "tu Selfie ID será revisado por el personal administrativo del barrio. Cuando se apruebe, recibirás una notificación a través de la app con el resultado."
       }
     ],
     "tips": [
       {
+        "say": "Si no ves Selfie ID, tocá el botón + de abajo en la pantalla principal, buscá Selfie ID y activalo.",
+        "chunk": 197,
+        "quote": "tocá el botón con el símbolo “+”, buscá la opción Selfie ID y activala."
+      },
+      {
+        "say": "Sacala de frente, de los hombros para arriba, con fondo claro y sin gorra ni anteojos.",
+        "chunk": 197,
+        "quote": "La foto debe ser tomada de frente, desde los hombros hacia arriba."
+      },
+      {
         "say": "Tomátelo en serio: esa foto es tu llave para entrar al barrio.",
         "chunk": 143,
         "quote": "Recordá que esta foto es la llave de Acceso a tu barrio"
+      },
+      {
+        "say": "Las novedades sobre tu empadronamiento también te llegan por mail.",
+        "chunk": 143,
+        "quote": "Te llegará también por correo los avisos de novedades respecto a tu empadronamiento"
+      },
+      {
+        "say": "Ojo: la foto de perfil no es la del Face ID; cambiarla no cambia tu Selfie ID.",
+        "chunk": 202,
+        "quote": "No es la que se utiliza para Face ID/Selfie ID."
       }
     ]
   },
@@ -357,14 +419,14 @@
   {
     "id": "selfie-id-autoempadronamiento-aprobacion-y-rechazo",
     "module": "Selfie ID · autoempadronamiento",
-    "title": "Cuándo me aprueban la Selfie ID y qué pasa si no sirve",
+    "title": "Cuándo me aprueban la Selfie ID",
     "ask": [
       "ya mandé la selfie, cuándo me la aprueban",
       "cómo sé si aprobaron mi Face ID",
-      "me rechazaron la selfie, qué hago",
-      "me pidieron que me registre de nuevo en Selfie ID",
       "me avisan por mail lo de la selfie",
-      "cuánto tarda la aprobación de la foto"
+      "cuánto tarda la aprobación de la foto",
+      "quién aprueba mi selfie",
+      "mandé la selfie hace días y nada"
     ],
     "intro": "Te cuento cómo sigue después de mandar la foto.",
     "steps": [
@@ -384,6 +446,11 @@
         "say": "También te llegan por correo las novedades sobre tu empadronamiento.",
         "chunk": 143,
         "quote": "Te llegará también por correo los avisos de novedades respecto a tu empadronamiento"
+      },
+      {
+        "say": "La aprobación la maneja solo la administración de tu barrio.",
+        "chunk": 239,
+        "quote": "la aprobación del empadronamiento, así como cualquier otra gestión interna del consorcio, son gestionados exclusivamente por la Administración del barrio."
       }
     ]
   },
@@ -523,60 +590,65 @@
   },
   {
     "id": "app-movil-autorizar-visita",
-    "module": "App móvil",
-    "title": "Autorizar una visita o un trabajador desde la app",
+    "module": "Autorizaciones",
+    "title": "Autorizar a una persona cargando su nombre y DNI",
     "ask": [
       "cómo autorizo a una visita",
       "cómo le doy ingreso a un trabajador",
       "dónde está lo de autorizaciones en la app nueva",
       "no encuentro la agenda de contactos para autorizar",
       "cómo registro a alguien que no está en mis contactos",
-      "quiero invitar a alguien al barrio"
+      "me dice persona no encontrada",
+      "autorizar a mi suegra el sabado",
+      "autorisar al plomero mañana",
+      "darle permiso a alguien para que entre"
     ],
-    "intro": "Ahora es más corto, te explico.",
+    "intro": "Es con la opción Completá sus datos, te explico.",
     "steps": [
       {
-        "say": "Desde el inicio de la app tenés un acceso directo a Autorizaciones e Invitaciones.",
-        "chunk": 112,
-        "quote": "Autorizaciones e Invitaciones directo desde el home de la aplicación."
+        "say": "Desde el inicio de la app entrá a Autorizaciones e Invitaciones y elegí Completá sus datos.",
+        "chunk": 206,
+        "quote": "Permite crear una autorización personalizada, cargando manualmente el nombre y DNI de la persona que ingresará."
       },
       {
-        "say": "Buscá a la persona: el buscador primero mira entre tus contactos.",
-        "chunk": 112,
-        "quote": "Primero busca entre tus contactos."
+        "say": "En Autorizo a, buscá a la persona por nombre o DNI.",
+        "chunk": 208,
+        "quote": "En la sección “Autorizo a”, buscá a la persona ingresando nombre o DNI."
       },
       {
-        "say": "Si no existe, la podés registrar ahí mismo.",
+        "say": "Si te sale Persona no encontrada, tocá Registrar nuevo contacto y cargá sus datos.",
+        "chunk": 208,
+        "quote": "Si la persona no está registrada, el sistema mostrará el mensaje “Persona no encontrada”. En ese caso, presioná Registrar nuevo contacto."
+      },
+      {
+        "say": "Cuando ponés el DNI, el sistema se fija solo si esa persona ya está registrada en el barrio.",
         "chunk": 112,
-        "quote": "Si la persona no existe, podrás registrarla fácilmente.",
+        "quote": "Al ingresar el DNI, el sistema verifica automáticamente si ya está registrada dentro del consorcio",
         "mark": [
           "Registrar contacto"
         ]
       },
       {
-        "say": "Cuando ponés el DNI, el sistema se fija solo si ya está registrada en el barrio.",
-        "chunk": 112,
-        "quote": "Al ingresar el DNI, el sistema verifica automáticamente si ya está registrada dentro del consorcio"
-      },
-      {
-        "say": "Con la información básica ya podés generar la autorización en pocos clics.",
-        "chunk": 112,
-        "quote": "permitiendo generar autorizaciones completas en pocos clics",
-        "mark": [
-          "Autorizar"
-        ]
+        "say": "Completá lo que falta y tocá Autorizar.",
+        "chunk": 208,
+        "quote": "Una vez completados todos los campos, presioná Autorizar."
       }
     ],
     "tips": [
       {
-        "say": "La pantalla te marca claramente si estás creando una invitación o una autorización.",
-        "chunk": 112,
-        "quote": "permiten identificar fácilmente si estás creando una invitación o autorización"
+        "say": "El contacto te queda guardado para la próxima vez.",
+        "chunk": 208,
+        "quote": "El contacto quedará guardado para futuras autorizaciones."
       },
       {
         "say": "La agenda de contactos se reemplazó por este buscador.",
         "chunk": 112,
         "quote": "Reemplazamos la agenda de contactos por un buscador inteligente"
+      },
+      {
+        "say": "Si no ves Autorizaciones en el inicio, sumalo: tocá + y después Configurá tu panel.",
+        "chunk": 130,
+        "quote": "En el panel de inicio, tocá + y luego Configurá tu panel."
       }
     ],
     "video": {
@@ -586,7 +658,7 @@
   },
   {
     "id": "app-movil-autorizacion-opciones-avanzadas",
-    "module": "App móvil",
+    "module": "Autorizaciones",
     "title": "Opciones avanzadas de una autorización",
     "ask": [
       "cómo autorizo a alguien solo algunos días",
@@ -599,9 +671,9 @@
     "intro": "Sí, para eso están las opciones avanzadas.",
     "steps": [
       {
-        "say": "Al autorizar, abrí la parte de autorización avanzada.",
-        "chunk": 113,
-        "quote": "Para quienes necesiten mayor control, ahora también es posible",
+        "say": "Las opciones avanzadas están aparte de los datos básicos: abrilas si necesitás más control.",
+        "chunk": 112,
+        "quote": "La información básica se separa de las configuraciones avanzadas",
         "mark": [
           "Autorización avanzada (Opcional)"
         ]
@@ -942,9 +1014,9 @@
     "module": "Barrio sin conexión",
     "title": "Qué no funciona cuando el barrio está sin internet",
     "ask": [
-      "no me anda el timbre virtual",
-      "puse estoy llegando y la guardia no se enteró",
-      "no puedo autorizar visitas, se cayó algo",
+      "el barrio está sin internet, qué no funciona",
+      "me salió el cartel de barrio sin conexión, qué no anda",
+      "se cayó internet en el barrio y no puedo autorizar",
       "qué funciones no andan sin conexión",
       "el botón de pánico funciona sin internet en el barrio",
       "no me llegan notificaciones de paquetería"
@@ -952,22 +1024,22 @@
     "intro": "Si el barrio está sin conexión, algunas cosas quedan en pausa.",
     "steps": [
       {
-        "say": "Pueden verse afectados: Timbre Virtual, Estoy Llegando, Autorizaciones e Invitaciones y Paquetería.",
-        "chunk": 16,
-        "quote": "Timbre Virtual • Estoy Llegando • Autorizaciones e Invitaciones • Paquetería"
-      },
-      {
-        "say": "También Notificaciones, Registros de actividad de guardia, Botón de Pánico, Autogestión y Selfie ID.",
-        "chunk": 16,
-        "quote": "Notificaciones • Registros de actividad de guardia • Botón de Pánico • Autogestión • Selfie ID"
-      },
-      {
         "say": "El detalle lo ves tocando Ver más en el banner de arriba.",
         "chunk": 16,
         "quote": "Al hacer clic en “Ver más”",
         "mark": [
           "Ver más"
         ]
+      },
+      {
+        "say": "Pueden verse afectados: Timbre Virtual, Estoy Llegando, Autorizaciones e Invitaciones y Paquetería.",
+        "chunk": 16,
+        "quote": "Timbre Virtual • Estoy Llegando • Autorizaciones e Invitaciones • Paquetería"
+      },
+      {
+        "say": "También Notificaciones, Registros de actividad de guardia, Botón de Pánico, Autogestión y el módulo Selfie ID de la app.",
+        "chunk": 16,
+        "quote": "Notificaciones • Registros de actividad de guardia • Botón de Pánico • Autogestión • Selfie ID"
       }
     ]
   },
