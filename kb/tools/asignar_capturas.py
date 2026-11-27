@@ -4,7 +4,7 @@ Busca el rótulo (`mark`) con el OCR de todas las capturas de las páginas indic
 mejor lo contiene, respetando el orden de los pasos (cada paso usa una captura igual o posterior a la del
 anterior). Si el rótulo no aparece en ninguna captura, el paso queda sin imagen (no se adivina).
 También agrega el video de la ficha si corresponde.
-  python kb/tools/asignar_capturas.py   → reescribe kb/cards/g5.json y g6.json
+  python kb/tools/asignar_capturas.py   → reescribe kb/cards/g5.json, g6.json y g7.json
 """
 import json, os, sys
 
@@ -30,6 +30,20 @@ PLAN = {  # ficha: (páginas donde buscar, rótulo a marcar en cada paso o None)
     'mis-lotes-varios-barrios': (['123535423'], ['Mis Lotes', None]),
     'documentos-del-barrio': (['381845507', '119898132'], ['Documentos', None]),
     'telefonos-utiles': (['122716173'], ['Teléfonos Útiles', None]),
+    # fichas de la auditoría de los 5 temas (g7.json, 26/11)
+    'autorizaciones-invitacion-sin-datos': (['99057669'], ['No tenés sus datos', None, None, None, 'Confirmar']),
+    'autorizaciones-ver-mis-autorizaciones': (['99057669'], [None, 'Ver autorizaciones']),
+    'autorizaciones-visita-no-figura': (['99057669'], ['Ver autorizaciones']),
+    'autorizaciones-empresa-delivery': (['99057669'], ['Autorizá empresas']),
+    'invitacion-y-registracion-link-de-visita': (['99057669'], ['Confirmar']),
+    'autogestion-que-es': (['116424735'], ['Autogestión', 'Corresidentes']),
+    'autogestion-modificar-corresidente': (['116424735'], ['Corresidentes']),
+    'corresidente-no-recibe-invitacion': (['116424735'], [None, 'Email']),
+    'perfil-configuracion-privacidad': (['122814495'], ['Configuración', None, 'Mis Datos']),
+    'acceso-iniciar-sesion': (['118882441'], [None, 'Ya tengo una cuenta', None, None]),  # las otras capturas traen círculos de origen en otro botón
+    'acceso-celular-nuevo': (['118882441', '122814495'], [None, 'Ya tengo una cuenta', None, 'Mis Dispositivos']),
+    'acceso-app-pide-huella': (['122814495'], ['Configuración']),
+    'invitacion-y-registracion-me-cargo-un-familiar': (['107085826'], [None, None, 'Primera vez']),
     'guardia-entrar-web': ([G], [None, 'Aceptar', None, None]),
     'guardia-ingreso-sin-autorizacion': ([G], ['Visitas', 'Buscar', None, None, 'Habilitar ingreso']),
     'guardia-ingreso-preautorizado': ([G], ['Buscar', None, 'Habilitar Ingreso']),
@@ -54,7 +68,10 @@ LISTA_AUTOG = [[0, 0.31, 1, 0.48]]
 TAPAR = {('autogestion-agregar-corresidente', 1): LISTA_AUTOG, ('autogestion-agregar-corresidente', 2): LISTA_AUTOG,
          ('autogestion-agregar-inquilino', 1): LISTA_AUTOG, ('autogestion-vehiculos-mascotas', 1): LISTA_AUTOG,
          ('autogestion-vehiculos-mascotas', 2): LISTA_AUTOG,
-         ('perfil-cambiar-mis-datos', 1): [[0, 0.12, 1, 0.2]], ('perfil-foto', 1): [[0, 0.12, 1, 0.2]]}
+         ('perfil-cambiar-mis-datos', 1): [[0, 0.12, 1, 0.2]], ('perfil-foto', 1): [[0, 0.12, 1, 0.2]],
+         ('autogestion-que-es', 1): LISTA_AUTOG, ('autogestion-que-es', 2): LISTA_AUTOG, ('autogestion-modificar-corresidente', 1): LISTA_AUTOG,
+         ('perfil-configuracion-privacidad', 1): [[0, 0.12, 1, 0.2]], ('perfil-configuracion-privacidad', 3): [[0, 0.12, 1, 0.2]],
+         ('acceso-app-pide-huella', 1): [[0, 0.12, 1, 0.2]]}
 VIDEOS = {  # ficha: video (kb/videos/<nombre>.mp4) + título corto
     'autorizaciones-tres-opciones': ('autorizaciones', 'Autorizaciones en la app'),
     'autorizaciones-permanente': ('crear-autorizacion', 'Cómo crear una autorización'),
@@ -83,7 +100,7 @@ def puntaje(fid, label):
 
 def main():
     rep = []
-    for f in ('g5.json', 'g6.json', 'g1.json', 'g2.json', 'g3.json', 'g4.json'):
+    for f in ('g5.json', 'g6.json', 'g7.json', 'g1.json', 'g2.json', 'g3.json', 'g4.json'):
         p = os.path.join(KB, 'cards', f)
         cards = json.load(open(p, encoding='utf-8'))
         cambio = False

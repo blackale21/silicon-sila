@@ -208,7 +208,19 @@
       {
         "say": "Abrí Autogestión y entrá a la solapa Corresidentes.",
         "chunk": 201,
-        "quote": "3 - En la solapa Corresidentes verás el listado actual de todos tus corresidentes."
+        "quote": "3 - En la solapa Corresidentes verás el listado actual de todos tus corresidentes.",
+        "img": "9d100b93-519f-4105-9c1e-07dc8ee53784",
+        "mark": [
+          "Corresidentes"
+        ],
+        "tapar": [
+          [
+            0,
+            0.31,
+            1,
+            0.48
+          ]
+        ]
       },
       {
         "say": "Tocá el ícono de llaves azul de esa persona para modificar sus datos.",
@@ -246,7 +258,11 @@
       {
         "say": "Revisá que su mail esté bien cargado: en Corresidentes, tocá el ícono de llaves azul y mirá el campo Email.",
         "chunk": 201,
-        "quote": "5 - En el campo Email, ingresar o modificar la dirección de correo."
+        "quote": "5 - En el campo Email, ingresar o modificar la dirección de correo.",
+        "img": "d2289f89-878c-4ca2-a72c-89fa034d31be",
+        "mark": [
+          "Email"
+        ]
       },
       {
         "say": "Que revise la bandeja de entrada y también la carpeta de spam o correo no deseado.",
@@ -279,12 +295,36 @@
       {
         "say": "En Autogestión ves la información de tu unidad funcional.",
         "chunk": 198,
-        "quote": "En este módulo podrás ver toda la información sobre tu unidad funcional."
+        "quote": "En este módulo podrás ver toda la información sobre tu unidad funcional.",
+        "img": "9d100b93-519f-4105-9c1e-07dc8ee53784",
+        "mark": [
+          "Autogestión"
+        ],
+        "tapar": [
+          [
+            0,
+            0.31,
+            1,
+            0.48
+          ]
+        ]
       },
       {
         "say": "Tiene las solapas Corresidentes, Vehículos, Mascotas e Inquilinos; con el botón + agregás en cada una.",
         "chunk": 198,
-        "quote": "3 - Verás las solapas de Corresidentes, Vehículos, Mascotas e Inquilinos"
+        "quote": "3 - Verás las solapas de Corresidentes, Vehículos, Mascotas e Inquilinos",
+        "img": "9d100b93-519f-4105-9c1e-07dc8ee53784",
+        "mark": [
+          "Corresidentes"
+        ],
+        "tapar": [
+          [
+            0,
+            0.31,
+            1,
+            0.48
+          ]
+        ]
       }
     ],
     "tips": [
@@ -321,7 +361,11 @@
       {
         "say": "Entrá a Autorizaciones y elegí ¿No tenés sus datos?",
         "chunk": 206,
-        "quote": "Permite generar una invitación general para compartir mediante WhatsApp u otros medios, sin necesidad de cargar previamente los datos de la persona invitada."
+        "quote": "Permite generar una invitación general para compartir mediante WhatsApp u otros medios, sin necesidad de cargar previamente los datos de la persona invitada.",
+        "img": "912f29a3-cffa-447a-9e62-570003d77cc7",
+        "mark": [
+          "No tenés sus datos"
+        ]
       },
       {
         "say": "Primero definí durante qué período va a estar activa la invitación.",
@@ -341,7 +385,11 @@
       {
         "say": "A tu invitado le llega el enlace y ahí completa él mismo sus datos para gestionar su ingreso.",
         "chunk": 207,
-        "quote": "El invitado recibirá el enlace para completar sus datos y gestionar su ingreso."
+        "quote": "El invitado recibirá el enlace para completar sus datos y gestionar su ingreso.",
+        "img": "ded15ee5-9456-4d14-99d0-42235aaaefbb",
+        "mark": [
+          "Confirmar"
+        ]
       }
     ],
     "tips": [
@@ -372,7 +420,11 @@
       {
         "say": "En Autorizaciones elegí Autorizá empresas.",
         "chunk": 206,
-        "quote": "Permite autorizar ingresos asociados a empresas o servicios, como delivery, remis, proveedores u otros prestadores."
+        "quote": "Permite autorizar ingresos asociados a empresas o servicios, como delivery, remis, proveedores u otros prestadores.",
+        "img": "912f29a3-cffa-447a-9e62-570003d77cc7",
+        "mark": [
+          "Autorizá empresas"
+        ]
       },
       {
         "say": "Elegí el proveedor de la lista.",
@@ -436,7 +488,11 @@
       {
         "say": "Tocá Ver autorizaciones e invitaciones.",
         "chunk": 209,
-        "quote": "Seleccioná Ver autorizaciones e invitaciones."
+        "quote": "Seleccioná Ver autorizaciones e invitaciones.",
+        "img": "912f29a3-cffa-447a-9e62-570003d77cc7",
+        "mark": [
+          "Ver autorizaciones"
+        ]
       },
       {
         "say": "Ahí buscás y tocás la que quieras revisar.",
@@ -519,7 +575,19 @@
       {
         "say": "Entrá a Mi Perfil y abrí Configuración.",
         "chunk": 205,
-        "quote": "2 - Abrir ícono Mi Perfil 3 - Abrir Configuración"
+        "quote": "2 - Abrir ícono Mi Perfil 3 - Abrir Configuración",
+        "img": "fc229642-0183-4157-aa01-5f0f6ba6bf5d",
+        "mark": [
+          "Configuración"
+        ],
+        "tapar": [
+          [
+            0,
+            0.12,
+            1,
+            0.2
+          ]
+        ]
       },
       {
         "say": "Ahí activás o desactivás que la guardia vea tu número de celular.",
@@ -529,7 +597,19 @@
       {
         "say": "Para los correos: en Mi Perfil, en Mis Datos, podés activar o desactivar las comunicaciones que te llegan por mail.",
         "chunk": 202,
-        "quote": "Podrás activar o desactivar las comunicaciones enviadas por mail mediante Silicon Access."
+        "quote": "Podrás activar o desactivar las comunicaciones enviadas por mail mediante Silicon Access.",
+        "img": "fc229642-0183-4157-aa01-5f0f6ba6bf5d",
+        "mark": [
+          "Mis Datos"
+        ],
+        "tapar": [
+          [
+            0,
+            0.12,
+            1,
+            0.2
+          ]
+        ]
       }
     ],
     "tips": []
@@ -557,7 +637,11 @@
       {
         "say": "Abrila y elegí Ya tengo una cuenta.",
         "chunk": 183,
-        "quote": "2 - Una vez instalada, abrila y elegí la opción Ya tengo una cuenta."
+        "quote": "2 - Una vez instalada, abrila y elegí la opción Ya tengo una cuenta.",
+        "img": "1a250692-0a7d-4fad-a729-6dbf159c0cd7",
+        "mark": [
+          "Ya tengo una cuenta"
+        ]
       },
       {
         "say": "Poné tu usuario: puede ser tu correo electrónico o tu DNI.",
@@ -611,7 +695,11 @@
       {
         "say": "Abrila y elegí Ya tengo una cuenta.",
         "chunk": 189,
-        "quote": "2 - Abrila y elegí la opción \"Ya tengo una cuenta\"."
+        "quote": "2 - Abrila y elegí la opción \"Ya tengo una cuenta\".",
+        "img": "1a250692-0a7d-4fad-a729-6dbf159c0cd7",
+        "mark": [
+          "Ya tengo una cuenta"
+        ]
       },
       {
         "say": "Entrá con tu usuario y tu contraseña de siempre.",
@@ -621,7 +709,11 @@
       {
         "say": "Ya adentro, en Mi Perfil, Mis Dispositivos, ves dónde tenés la sesión abierta y podés cerrar la del celular viejo.",
         "chunk": 203,
-        "quote": "Podrás ver una lista de las sesiones activas de tu usuario, tanto de celulares como de navegadores, y podrás cerrarlas en caso de ser necesario"
+        "quote": "Podrás ver una lista de las sesiones activas de tu usuario, tanto de celulares como de navegadores, y podrás cerrarlas en caso de ser necesario",
+        "img": "5a7b8c22-040a-4f29-94d1-c0016a2cfb86",
+        "mark": [
+          "Mis Dispositivos"
+        ]
       }
     ],
     "tips": [
@@ -654,7 +746,19 @@
       {
         "say": "Es una seguridad extra que se activa al abrir la app, con el método de tu celular: huella, Face ID, patrón.",
         "chunk": 203,
-        "quote": "Requerir autenticación es una medida extra de seguridad, que activa una segunda capa de autenticación al querer abrir la App Silicon Access."
+        "quote": "Requerir autenticación es una medida extra de seguridad, que activa una segunda capa de autenticación al querer abrir la App Silicon Access.",
+        "img": "fc229642-0183-4157-aa01-5f0f6ba6bf5d",
+        "mark": [
+          "Configuración"
+        ],
+        "tapar": [
+          [
+            0,
+            0.12,
+            1,
+            0.2
+          ]
+        ]
       },
       {
         "say": "La activás o la sacás cuando quieras desde Mi perfil, Configuración, Desbloquear app con autenticación.",
@@ -697,7 +801,11 @@
       {
         "say": "Con el código del mail, abrí la app, elegí Primera vez que entro y seguí los pasos con tu DNI.",
         "chunk": 193,
-        "quote": "2 - Seleccionar la opción \"Primera vez que entro\" 3 - Ingresa tu DNI (sin puntos ni espacios)"
+        "quote": "2 - Seleccionar la opción \"Primera vez que entro\" 3 - Ingresa tu DNI (sin puntos ni espacios)",
+        "img": "4eda1892-92a5-43bb-949e-b57ab4f49b87",
+        "mark": [
+          "Primera vez"
+        ]
       },
       {
         "say": "Ya con usuario, hacé el Face ID desde la app para entrar por las vías automáticas.",
@@ -740,7 +848,11 @@
       {
         "say": "Abrí el enlace y completá tus propios datos.",
         "chunk": 207,
-        "quote": "La persona invitada podrá completar sus propios datos al recibir el enlace de invitación."
+        "quote": "La persona invitada podrá completar sus propios datos al recibir el enlace de invitación.",
+        "img": "ded15ee5-9456-4d14-99d0-42235aaaefbb",
+        "mark": [
+          "Confirmar"
+        ]
       },
       {
         "say": "Con eso se gestiona tu ingreso al barrio.",
@@ -834,7 +946,11 @@
       {
         "say": "Entrá a Autorizaciones y tocá Ver autorizaciones e invitaciones: fijate que esté cargada.",
         "chunk": 209,
-        "quote": "Seleccioná Ver autorizaciones e invitaciones."
+        "quote": "Seleccioná Ver autorizaciones e invitaciones.",
+        "img": "912f29a3-cffa-447a-9e62-570003d77cc7",
+        "mark": [
+          "Ver autorizaciones"
+        ]
       },
       {
         "say": "Si es una autorización de empresa que venció, no hace falta crear otra: abrila, cambiá la vigencia y guardá.",
