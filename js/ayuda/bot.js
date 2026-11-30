@@ -111,6 +111,7 @@
   async function mostrarTemas() {
     try { await KB.load(); } catch (_) { return; }
     const lista = sesion ? TEMAS : TEMAS_INGRESO;
+    await say('<p>Seleccioná cualquiera de estas consultas o escribí la que requieras.</p>', 20);
     opts(lista.map((t) => ({ label: t.label, run: () => { me(t.label); elegirTema(t); } })), 'ay-temas');
   }
   async function elegirTema(t) {
