@@ -31,6 +31,8 @@
     mcur: $('#mcur'), mbar: $('#mbar'), mn: $('#mn'), close: $('#close'), logo: $('#logo'), brand: $('#brand'),
   };
 
+  const OTRA_MAX = 500; // "Otra — contanos cuál": alcanza para describir una funcionalidad
+
   /* ───────── utilidades de flujo ───────── */
   const opts = (node, ans = state.answers) => (typeof node.options === 'function' ? node.options(ans) : node.options || []);
   const qText = (node, ans = state.answers) => (typeof node.q === 'function' ? node.q(ans) : node.q);
@@ -63,8 +65,21 @@
     if (n.kind === 'multi') {
       return (val || []).map((v) => (v === 'otra' ? state.other[id] || 'Otra' : (opts(n).find((o) => o.id === v) || {}).label)).filter(Boolean);
     }
+    if (n.kind === 'contact') return contactText(val);
     return String(val || '');
   }
+
+  // contacto: {email, tel}; los pases viejos lo traen como texto suelto
+  function contactOf(val) {
+    if (val && typeof val === 'object') return { email: String(val.email || '').trim(), tel: String(val.tel || '').trim() };
+    const s = String(val || '').trim();
+    return /@/.test(s) ? { email: s, tel: '' } : { email: '', tel: s };
+  }
+  function contactText(val) {
+    const c = contactOf(val);
+    return [c.email, c.tel].filter(Boolean).join(' · ');
+  }
+  const cut = (s, n) => (String(s).length > n ? String(s).slice(0, n - 1).trimEnd() + '…' : String(s));
 
   function shortLabel(s) {
     return String(s).replace(/^(Sí|No),\s*/i, (m) => m).replace(/\s+/g, ' ');
@@ -72,6 +87,13 @@
 
   /* ───────── validaciones ───────── */
   const V = {
+    email(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? { ok: true } : { ok: false, msg: 'Revisá el email: falta algo (ej.: nombre@empresa.com).' };
+    },
+    phone(v) {
+      const s = v.trim(), d = s.replace(/[^\d]/g, '');
+      return /^[\d\s()+\-.]+$/.test(s) && d.length >= 8 && d.length <= 15 ? { ok: true } : { ok: false, msg: 'Revisá el teléfono: con código de área, sólo números (ej.: 11 5555 5555).' };
+    },
     emailOrPhone(v) {
       const s = v.trim();
       if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return { ok: true, type: 'email' };
@@ -111,14 +133,26 @@
         }).join('') + `</div>`;
       if (n.kind === 'multi') {
         const hasOther = (cur || []).includes('otra');
-        body += `<div class="other field${hasOther ? ' show' : ''}" id="otherBox"><div class="box"><span class="pfx">›</span><input id="otherIn" type="text" maxlength="120" placeholder="Contanos cuál" value="${esc(state.other[id] || '')}" aria-label="Otra solución"></div><div class="err" id="otherErr"></div></div>`;
+        const ot = state.other[id] || '';
+        body += `<div class="other field${hasOther ? ' show' : ''}" id="otherBox"><div class="box"><span class="pfx">›</span><textarea id="otherIn" rows="1" maxlength="${OTRA_MAX}" placeholder="Contanos cuál y qué necesitás que haga" aria-label="Otra solución" aria-describedby="otherCnt" enterkeyhint="next">${esc(ot)}</textarea></div><div class="foot"><div class="err" id="otherErr"></div><div class="cnt" id="otherCnt" aria-live="polite">${ot.length}/${OTRA_MAX}</div></div></div>`;
       }
+    } else if (n.kind === 'contact') {
+      const c = contactOf(state.answers[id]);
+      body = `<div class="contact-f">
+        <div class="field"><label class="lbl-f" for="cmail">Email</label><div class="box"><span class="pfx">›</span>
+          <input id="cmail" type="email" maxlength="140" autocomplete="email" inputmode="email" placeholder="nombre@empresa.com" value="${esc(c.email)}" enterkeyhint="next">
+          </div><div class="err" id="emErr"></div></div>
+        <div class="field"><label class="lbl-f" for="ctel">Teléfono <span>· con código de área</span></label><div class="box"><span class="pfx">›</span>
+          <input id="ctel" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" placeholder="11 5555 5555" value="${esc(c.tel)}" enterkeyhint="next">
+          </div><div class="err" id="telErr"></div></div>
+        <div class="err both" id="cErr" role="alert"></div>
+        <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>`;
     } else if (n.kind === 'text') {
       const val = state.answers[id] || '';
       body = `<div class="field"><div class="box"><span class="pfx">›</span>
         <input id="tin" type="${n.validate === 'emailOrPhone' ? 'text' : 'text'}" maxlength="140" autocomplete="${n.autocomplete || 'off'}" ${n.inputmode ? `inputmode="${n.inputmode}"` : ''} placeholder="${esc(n.placeholder || '')}" value="${esc(val)}" aria-label="${esc(qText(n))}" enterkeyhint="next">
         </div><div class="err" id="terr"></div>
-        ${n.field === 'contacto' ? '<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' : ''}
       </div>`;
     }
 
@@ -182,12 +216,22 @@
           b.setAttribute('aria-pressed', sel.has(v));
           b.classList.remove('pick'); void b.offsetWidth; b.classList.add('pick');
           refresh();
-          if (v === 'otra' && sel.has('otra')) setTimeout(() => $('#otherIn').focus(), 60);
+          if (v === 'otra' && sel.has('otra')) setTimeout(() => { oin.focus(); grow(); }, 60);
         })
       );
-      $('#otherIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') go.click(); });
+      const oin = $('#otherIn'), ocnt = $('#otherCnt');
+      const grow = () => { oin.style.height = 'auto'; oin.style.height = oin.scrollHeight + 'px'; };
+      oin.addEventListener('input', () => {
+        $('#otherErr').textContent = '';
+        ocnt.textContent = `${oin.value.length}/${OTRA_MAX}`;
+        ocnt.classList.toggle('near', oin.value.length >= OTRA_MAX * 0.9);
+        grow();
+      });
+      // Enter = continuar; Shift+Enter = renglón nuevo
+      oin.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go.click(); } });
+      requestAnimationFrame(grow);
       go.addEventListener('click', () => {
-        const otherTxt = $('#otherIn').value.trim();
+        const otherTxt = $('#otherIn').value.trim().slice(0, OTRA_MAX);
         if (sel.has('otra') && otherTxt.length < 2) {
           $('#otherErr').textContent = 'Contanos qué otra solución te interesa.';
           $('#otherIn').focus();
@@ -198,6 +242,32 @@
         commit(id, order);
       });
       refresh();
+    }
+    if (n.kind === 'contact') {
+      const em = $('#cmail'), tel = $('#ctel');
+      const emErr = $('#emErr'), telErr = $('#telErr'), cErr = $('#cErr');
+      const submit = () => {
+        const e = em.value.trim(), t = tel.value.trim();
+        emErr.textContent = telErr.textContent = cErr.textContent = '';
+        if (!e && !t) { cErr.textContent = 'Dejanos al menos uno: email o teléfono.'; em.focus(); return; }
+        const re = e ? V.email(e) : { ok: true }, rt = t ? V.phone(t) : { ok: true };
+        if (!re.ok) emErr.textContent = re.msg;
+        if (!rt.ok) telErr.textContent = rt.msg;
+        if (!re.ok) return em.focus();
+        if (!rt.ok) return tel.focus();
+        state.hp = ($('#hp') || {}).value || '';
+        commit(id, { email: e, tel: t });
+      };
+      [em, tel].forEach((x) => {
+        x.addEventListener('input', () => { (x === em ? emErr : telErr).textContent = ''; cErr.textContent = ''; });
+        x.addEventListener('keydown', (ev) => {
+          if (ev.key !== 'Enter') return;
+          ev.preventDefault();
+          if (x === em && !tel.value.trim()) tel.focus(); else submit();
+        });
+      });
+      go.addEventListener('click', submit);
+      if (!MOVIL.matches) setTimeout(() => em.focus({ preventScroll: true }), reduced ? 0 : 420);
     }
     if (n.kind === 'text') {
       const inp = $('#tin');
@@ -237,6 +307,8 @@
     state.history.push(id);
     if (JSON.stringify(prev) !== JSON.stringify(val)) pruneOrphans();
     track('sila_step', { step: id });
+    if (NODES[id].kind === 'contact') sendPartial();
+    else if (state.partialSent) saveProgress();
     render(nextOf(id));
   }
 
@@ -307,11 +379,11 @@
       .map((h) => {
         const v = labelOf(h, a[h]);
         const dd = Array.isArray(v)
-          ? `<span class="tags">${v.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</span>`
+          ? `<span class="tags">${v.map((x) => `<span class="tag" title="${esc(x)}">${esc(cut(x, 60))}</span>`).join('')}</span>`
           : esc(v);
         return `<div class="row"><dt>${esc(NODES[h].pass)}</dt><dd>${dd}</dd></div>`;
       });
-    const contact = ['N0', 'N6', 'N7', 'N8'].filter((k) => a[k]).map((k) => `<div class="row"><dt>${esc(NODES[k].pass)}</dt><dd>${esc(a[k])}</dd></div>`);
+    const contact = ['N0', 'N8', 'N6', 'N7'].filter((k) => a[k]).map((k) => `<div class="row"><dt>${esc(NODES[k].pass)}</dt><dd>${esc(labelOf(k, a[k]))}</dd></div>`);
     const all = rows.concat(contact);
     const code = state.leadId || 'SA-' + '······';
     return `<div class="pass${issued ? ' issued' : ''}">
@@ -390,8 +462,7 @@
 
   /* ───────── cierre ───────── */
   function renderEnd() {
-    if (!state.leadId) state.leadId = 'SA-' + (Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 4)).toUpperCase();
-    if (!state.fecha) state.fecha = new Date().toISOString();
+    ensureLead();
     const a = state.answers;
     const first = String(a.N0 || '').trim().split(/\s+/)[0];
     const quien = esc(accountName() || 'tu predio');
@@ -425,12 +496,16 @@
   }
 
   function restart() {
-    Object.assign(state, { answers: {}, other: {}, history: [], current: FLOW.start, startedAt: Date.now(), leadId: null, fecha: null, sent: false });
+    Object.assign(state, { answers: {}, other: {}, history: [], current: FLOW.start, startedAt: Date.now(), leadId: null, fecha: null, sent: false, partialSent: false, dirty: false });
     document.body.classList.remove('ended');
     render(FLOW.start);
   }
 
   /* ───────── lead ───────── */
+  function ensureLead() {
+    if (!state.leadId) state.leadId = 'SA-' + (Date.now().toString(36).slice(-4) + Math.random().toString(36).slice(2, 4)).toUpperCase();
+    if (!state.fecha) state.fecha = new Date().toISOString();
+  }
   function score() {
     const a = state.answers; let s = 0;
     s += { pronto: 3, cambiar: 2, comparando: 1 }[a.N1E] || 0;
@@ -448,8 +523,8 @@
   const MENU_DE = { urb: 'N2A-4', parque: 'N2B-6', planta: 'N2D-6', conce: 'N2C-8', edif: 'N2F-5' };
   function payload() {
     const a = state.answers;
-    const contacto = String(a.N8 || '').trim();
-    const isMail = /@/.test(contacto);
+    const c = contactOf(a.N8);
+    const ended = NODES[state.current].kind === 'end';
     const [nombre, ...ap] = String(a.N0 || '').trim().split(/\s+/);
     const respuestas = state.history.map((h) => {
       const v = labelOf(h, a[h]);
@@ -458,12 +533,15 @@
     const sc = score();
     return {
       id: state.leadId,
-      fecha: new Date().toISOString(),
+      fecha: state.fecha || new Date().toISOString(),
+      // incompleto = dejó el contacto pero todavía no llegó al final (o abandonó): Comercial lo puede llamar igual
+      avance: ended ? 'completo' : 'incompleto',
+      ultimo_paso: ended ? 'Pase emitido' : NODES[state.current].cp,
       vertical: VERT[a.N1] || '',
       cuenta: accountName(),
       nombre: nombre || '', apellido: ap.join(' '),
       localidad: a.N6 || '', rol: a.N7 || '',
-      email: isMail ? contacto : '', telefono: isMail ? '' : contacto,
+      email: c.email, telefono: c.tel,
       necesidad: [].concat(labelOf(MENU_DE[a.N1], a[MENU_DE[a.N1]]) || []).join(', '), etapa: labelOf('N1E', a.N1E) || '',
       temperatura: sc.temperatura, score: sc.score,
       resumen: respuestas.map((r) => `${r.pregunta} → ${r.respuesta}`).join('\n'),
@@ -487,8 +565,7 @@
     const st = $('#sendstate');
     const p = payload();
     if (CFG.demo) return simulateSend(p, st);
-    const bot = ($('#hp') && $('#hp').value) || (Date.now() - state.startedAt) / 1000 < (CFG.minSeconds || 0);
-    if (bot) { st.textContent = '✓ Consulta registrada'; st.className = 'sendstate ok'; return; }
+    if (isBot()) { st.textContent = '✓ Consulta registrada'; st.className = 'sendstate ok'; return; }
 
     const jobs = [];
     if (CFG.hubspot && CFG.hubspot.portalId && CFG.hubspot.formGuid) jobs.push(sendHubspot(p));
@@ -512,10 +589,52 @@
     }
   }
 
+  const isBot = () => state.hp || (Date.now() - state.startedAt) / 1000 < (CFG.minSeconds || 0);
+
+  // Al dejar el contacto (mitad del flujo) el lead ya entra como INCOMPLETO.
+  function sendPartial() {
+    ensureLead();
+    const p = payload();
+    if (CFG.demo) {
+      window.SILA_STORE && window.SILA_STORE.upsert(p, `Dejó sus datos de contacto en SILA (checkpoint ${state.history.length}); sigue respondiendo`);
+      state.partialSent = true;
+      return;
+    }
+    if (isBot()) return;
+    state.partialSent = true;
+    track('sila_lead_parcial', { vertical: p.vertical });
+    const jobs = [];
+    if (CFG.hubspot && CFG.hubspot.portalId && CFG.hubspot.formGuid) jobs.push(sendHubspot(p));
+    if (CFG.appsScriptUrl) jobs.push(sendAppsScript(p));
+    Promise.allSettled(jobs).then((r) => { if (jobs.length && !r.some((x) => x.status === 'fulfilled')) queue(p); });
+  }
+
+  // Cada respuesta después del contacto actualiza el lead (demo: al instante; real: al salir de la página).
+  function saveProgress() {
+    if (CFG.demo) {
+      const p = payload();
+      window.SILA_STORE && window.SILA_STORE.upsert(p);
+      return;
+    }
+    state.dirty = true;
+  }
+  function flushProgress() {
+    if (CFG.demo || !state.partialSent || !state.dirty || state.sent) return;
+    state.dirty = false;
+    const p = payload();
+    const body = JSON.stringify(p);
+    if (CFG.appsScriptUrl) {
+      try { navigator.sendBeacon(CFG.appsScriptUrl, new Blob([body], { type: 'text/plain;charset=utf-8' })); } catch (_) { queue(p); }
+    }
+    if (CFG.hubspot && CFG.hubspot.portalId && CFG.hubspot.formGuid) sendHubspot(p, true).catch(() => queue(p));
+  }
+  addEventListener('pagehide', flushProgress);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushProgress(); });
+
   /* ───────── modo demo: simula el envío y muestra lo que recibe el comercial ───────── */
   function simulateSend(p, st) {
     track('sila_lead', { vertical: p.vertical, temperatura: p.temperatura, demo: true });
-    window.SILA_STORE && window.SILA_STORE.add(p);
+    window.SILA_STORE && window.SILA_STORE.upsert(p);
     st.className = 'sendstate ok';
     st.textContent = `✓ Consulta registrada · ${p.id}`;
   }
@@ -617,16 +736,16 @@
     box.querySelector('[data-x]').focus();
   }
 
-  function sendHubspot(p) {
+  function sendHubspot(p, keepalive) {
     const { portalId, formGuid } = CFG.hubspot;
     const hutk = (document.cookie.match(/hubspotutk=([^;]+)/) || [])[1];
     const fields = [
       ['firstname', p.nombre], ['lastname', p.apellido], ['email', p.email], ['phone', p.telefono],
       ['city', p.localidad], ['jobtitle', p.rol], ['company', p.cuenta],
-      ['sila_vertical', p.vertical], ['sila_temperatura', p.temperatura], ['sila_resumen', p.resumen], ['sila_id', p.id],
+      ['sila_vertical', p.vertical], ['sila_temperatura', p.temperatura], ['sila_resumen', p.resumen], ['sila_id', p.id], ['sila_avance', p.avance],
     ].filter(([, v]) => v).map(([name, value]) => ({ name, value: String(value) }));
     return fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formGuid}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: !!keepalive,
       body: JSON.stringify({ fields, context: { pageUri: p.origen.pagina, pageName: 'SILA', ...(hutk ? { hutk } : {}) } }),
     }).then((r) => { if (!r.ok) throw new Error('HubSpot ' + r.status); });
   }
@@ -709,7 +828,7 @@
   addEventListener('keydown', (e) => {
     if (!$('#intro').classList.contains('gone')) return;
     const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input') return;
+    if (tag === 'input' || tag === 'textarea') return;
     const n = NODES[state.current];
     if (/^[1-9]$/.test(e.key) && (n.kind === 'single' || n.kind === 'multi')) {
       const b = el.q.querySelectorAll('.opt')[+e.key - 1];

@@ -1,5 +1,5 @@
 /* SILA — flujo comercial (fuente: Flujograma nuevo Silicon v2 + «Cambios bot nuevo», nov 2026)
- * Tipos de nodo: single | multi | text | contact
+ * Tipos de nodo: single | multi | text | contact (mail + teléfono, al menos uno)
  * next: string o función(state) -> id. pass: rótulo en "Tu pase".
  */
 (function () {
@@ -33,7 +33,7 @@
         { id: 'pronto', label: 'Quiero avanzar pronto', icon: 'fast' },
         { id: 'cambiar', label: 'Cambiar sistema actual', icon: 'swap' },
       ],
-      next: (s) => ({ urb: 'N2A', parque: 'N2B', planta: 'N2D', conce: 'N2C', edif: 'N2F' })[s.N1],
+      next: 'N8',
     },
 
     /* ───────── N2A · Urbanización ───────── */
@@ -450,7 +450,7 @@
       next: 'N6',
     },
 
-    /* ───────── Tramo común: datos de contacto ───────── */
+    /* ───────── Tramo común final ───────── */
     N6: {
       kind: 'text', cp: 'Localidad', pass: 'Localidad', field: 'localidad',
       q: '¿En qué localidad están?',
@@ -462,15 +462,15 @@
       q: '¿Cuál es tu rol o función?',
       placeholder: 'Ej.: Administrador, Jefe de seguridad, Gerente',
       autocomplete: 'organization-title',
-      next: 'N8',
-    },
-    N8: {
-      kind: 'text', cp: 'Contacto', pass: 'Email / Tel', field: 'contacto', validate: 'emailOrPhone',
-      q: '¿Cuál es tu email o teléfono?',
-      sub: 'Si es teléfono, con código de área.',
-      placeholder: 'nombre@empresa.com  ·  11 5555 5555',
-      autocomplete: 'email', inputmode: 'email',
       next: 'N9',
+    },
+    /* ───────── Contacto (va después de N1E, a mitad del flujo: desde acá el lead entra aunque no termine).
+     * Se define acá abajo para no correr el orden de las claves: js/pase.js codifica por índice ───────── */
+    N8: {
+      kind: 'contact', cp: 'Contacto', pass: 'Email / Tel', field: 'contacto',
+      q: (s) => `${firstName(s.N0) ? firstName(s.N0) + ', ¿c' : '¿C'}ómo te contactamos?`,
+      sub: 'Dejanos tu email, tu teléfono o los dos. Con uno alcanza.',
+      next: (s) => ({ urb: 'N2A', parque: 'N2B', planta: 'N2D', conce: 'N2C', edif: 'N2F' })[s.N1],
     },
     N9: { kind: 'end', cp: 'Pase' },
   };

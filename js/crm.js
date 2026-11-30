@@ -17,7 +17,9 @@
     return `hace ${Math.round(h / 24)} d`;
   };
   const fdate = (iso) => new Date(iso).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-  const contacto = (l) => l.email || l.telefono || '';
+  const contacto = (l) => [l.email, l.telefono].filter(Boolean).join(' · ');
+  const incompleto = (l) => l.avance === 'incompleto';
+  const incTag = (l) => (incompleto(l) ? `<span class="inc" title="Dejó el contacto y no terminó SILA">INCOMPLETO · ${esc(l.ultimo_paso || '')}</span>` : '');
 
   function toast(msg) {
     const t = $('#toast');
@@ -31,13 +33,13 @@
   function kpis(list) {
     const hot = list.filter((l) => l.temperatura === 'caliente').length;
     const nuevos = list.filter((l) => l.estado === 'nuevo').length;
-    const segs = list.map((l) => (l.origen || {}).segundos).filter(Boolean);
+    const segs = list.filter((l) => !incompleto(l)).map((l) => (l.origen || {}).segundos).filter(Boolean);
     const avg = segs.length ? Math.round(segs.reduce((a, b) => a + b, 0) / segs.length) : 0;
     const byV = {};
     list.forEach((l) => (byV[l.vertical] = (byV[l.vertical] || 0) + 1));
     const top = Object.entries(byV).sort((a, b) => b[1] - a[1])[0];
     $('#kpis').innerHTML = `
-      <div class="kpi"><span>Leads recibidos</span><b>${list.length}</b><small>${nuevos} sin contactar</small></div>
+      <div class="kpi"><span>Leads recibidos</span><b>${list.length}</b><small>${nuevos} sin contactar${list.some(incompleto) ? ` · ${list.filter(incompleto).length} incompletos` : ''}</small></div>
       <div class="kpi hot"><span>Calientes</span><b>${hot}</b><small>prioridad de llamada</small></div>
       <div class="kpi"><span>Tiempo promedio en SILA</span><b>${avg ? avg + ' s' : '—'}</b><small>de punta a punta</small></div>
       <div class="kpi"><span>Vertical principal</span><b style="font-size:18px;line-height:1.6">${top ? esc(top[0]) : '—'}</b><small>${top ? top[1] + ' lead' + (top[1] > 1 ? 's' : '') : ''}</small></div>`;
@@ -65,14 +67,16 @@
   }
   const card = (l, fresh) => `<article class="lead${fresh && fresh.has(l.id) ? ' fresh' : ''}" draggable="true" data-id="${esc(l.id)}">
       <div class="top"><span class="vert">${esc(l.vertical)}</span><span class="t ${tcls(l.temperatura)}">${TNAME[l.temperatura] || ''}</span></div>
-      <div class="acc">${esc(l.cuenta)}</div>
-      <div class="meta">${esc(l.nombre)} ${esc(l.apellido)} · ${esc(l.rol)}</div>
+      <div class="acc">${esc(l.cuenta || 'Cuenta sin cargar')}</div>
+      <div class="meta">${esc(l.nombre)} ${esc(l.apellido)}${l.rol ? ' · ' + esc(l.rol) : ''}</div>
+      ${incTag(l)}
       <div class="foot"><span>${esc(l.id)}</span><span>${ago(l.fecha)}</span></div>
     </article>`;
 
   /* ── planilla ── */
   const COLS = [
     ['Fecha', (l) => fdate(l.fecha)], ['ID', (l) => l.id], ['Temperatura', (l) => TNAME[l.temperatura] || ''], ['Estado', (l) => ENAME[l.estado] || ''],
+    ['Avance', (l) => (incompleto(l) ? `Incompleto (${l.ultimo_paso || ''})` : 'Completo')],
     ['Vertical', (l) => l.vertical], ['Cuenta', (l) => l.cuenta], ['Nombre', (l) => `${l.nombre} ${l.apellido}`], ['Rol', (l) => l.rol],
     ['Localidad', (l) => l.localidad], ['Email', (l) => l.email], ['Teléfono', (l) => l.telefono], ['Necesidad', (l) => l.necesidad],
     ['Etapa', (l) => l.etapa], ['Origen', (l) => (l.origen || {}).utm_medium || ''], ['Resumen', (l) => (l.resumen || '').replace(/\n/g, ' · ')],
@@ -100,8 +104,8 @@
     $('#drawer').innerHTML = `
       <div class="dh">
         <div class="row1"><span class="id">${esc(l.id)} · ${fdate(l.fecha)}${l.ejemplo ? ' · ejemplo' : ''}</span><button class="x" type="button" id="dx" aria-label="Cerrar">✕</button></div>
-        <h2>${esc(l.cuenta)}</h2>
-        <div class="tags"><span class="vert">${esc(l.vertical)}</span><span class="t ${tcls(l.temperatura)}">${t} · score ${l.score}</span></div>
+        <h2>${esc(l.cuenta || 'Cuenta sin cargar')}</h2>
+        <div class="tags">${incTag(l)}<span class="vert">${esc(l.vertical)}</span><span class="t ${tcls(l.temperatura)}">${t} · score ${l.score}</span></div>
       </div>
       <div class="db">
         <h4>Contacto</h4>

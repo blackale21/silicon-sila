@@ -11,6 +11,14 @@
   const MARK_PTS = [[1, 0], [2, 0], [2, 1], [3, 1], [3, 2], [2, 3], [1, 3], [1, 2], [0, 2], [0, 1]];
   const opts = (n, ans) => (typeof n.options === 'function' ? n.options(ans) : n.options || []);
   const qText = (n, ans) => (typeof n.q === 'function' ? n.q(ans) : n.q);
+  const OTRA_QR = 140; // el "Otra" puede tener 500 caracteres: en el link/QR va recortado para que el QR siga siendo escaneable
+  const cut = (s, n) => (String(s).length > n ? String(s).slice(0, n - 1).trimEnd() + '…' : String(s));
+  // contacto: {email, tel}; los links viejos lo traen como texto suelto
+  function contactOf(v) {
+    if (v && typeof v === 'object') return { email: v.email || '', tel: v.tel || '' };
+    const s = String(v || '').trim();
+    return /@/.test(s) ? { email: s, tel: '' } : { email: '', tel: s };
+  }
 
   /* ── codificación compacta: [id, fecha, códigos, textos] → base64url ── */
   function b64e(str) {
@@ -32,8 +40,9 @@
       if (n.kind === 'single') codes += k + ABC[opts(n, ans).findIndex((o) => o.id === v)];
       else if (n.kind === 'multi') {
         codes += k + '(' + (v || []).map((x) => ABC[opts(n, ans).findIndex((o) => o.id === x)]).join('') + ')';
-        if ((v || []).includes('otra')) texts.push(st.other[id] || '');
-      } else { codes += k + '~'; texts.push(String(v || '')); }
+        if ((v || []).includes('otra')) texts.push(cut(st.other[id] || '', OTRA_QR));
+      } else if (n.kind === 'contact') { const c = contactOf(v); codes += k + '+'; texts.push(c.email, c.tel); }
+      else { codes += k + '~'; texts.push(String(v || '')); }
     });
     const f = st.fechaRaw || ymd(st.fecha);
     return '1' + b64e(JSON.stringify([st.leadId || '', f, codes, texts]));
@@ -63,7 +72,8 @@
         answers[id2] = codes.slice(i + 1, end).split('').map((c) => opts(n, answers)[ABC.indexOf(c)].id);
         i = end + 1;
         if (answers[id2].includes('otra')) other[id2] = texts[t++];
-      } else { i++; answers[id2] = texts[t++]; }
+      } else if (codes[i] === '+') { i++; answers[id2] = { email: texts[t++] || '', tel: texts[t++] || '' }; }
+      else { i++; answers[id2] = texts[t++]; }
     }
     return { leadId: id, fechaRaw: f, answers, other, history };
   }
@@ -79,11 +89,12 @@
       const n = NODES[id], v = a[id];
       if (n.kind === 'single') return (opts(n, a).find((o) => o.id === v) || {}).label || '';
       if (n.kind === 'multi') return (v || []).map((x) => (x === 'otra' ? st.other[id] || 'Otra' : (opts(n, a).find((o) => o.id === x) || {}).label)).filter(Boolean);
+      if (n.kind === 'contact') { const c = contactOf(v); return [c.email, c.tel].filter(Boolean).join(' · '); }
       return String(v || '');
     };
     const rows = st.history.filter((h) => h !== 'N1' && !NODES[h].account && !NODES[h].field)
-      .map((h) => ({ k: NODES[h].pass, v: label(h) }));
-    const contact = ['N0', 'N6', 'N7', 'N8'].filter((k) => a[k]).map((k) => ({ k: NODES[k].pass, v: a[k] }));
+      .map((h) => { const v = label(h); return { k: NODES[h].pass, v: Array.isArray(v) ? v.map((x) => cut(x, 60)) : v }; });
+    const contact = ['N0', 'N8', 'N6', 'N7'].filter((k) => a[k]).map((k) => ({ k: NODES[k].pass, v: label(k) }));
     return {
       id: st.leadId || '',
       fecha: dmy(st.fechaRaw || ymd(st.fecha)),

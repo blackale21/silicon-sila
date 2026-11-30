@@ -328,6 +328,22 @@ h1.qt + .opts, h1.qt + .field { margin-top: 26px; }
 .field .help { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-top: 2px; }
 .other { margin-top: 16px; max-width: 640px; display: none; }
 .other.show { display: block; animation: qIn 0.4s var(--ease); }
+/* "Otra — contanos cuál": área que crece con el texto + contador */
+.other textarea {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--text); resize: none; overflow-y: auto;
+  font: 500 clamp(17px, 1.8vw, 21px)/1.4 var(--font); padding: 4px 0; caret-color: var(--blue-hi); max-height: 9.5em;
+}
+.other textarea::placeholder { color: rgba(142, 162, 194, 0.55); font-weight: 400; }
+.other .box { align-items: flex-start; }
+.other .box .pfx { padding-top: 6px; }
+.other .foot { display: flex; justify-content: space-between; gap: 12px; }
+.other .cnt { margin-top: 8px; font: 11px var(--mono); color: var(--muted); letter-spacing: 0.06em; flex: none; }
+.other .cnt.near { color: var(--warn); }
+/* contacto: email y teléfono, al menos uno */
+.contact-f { display: grid; gap: 6px; max-width: 640px; }
+.contact-f .lbl-f { display: block; font: 600 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-hi); }
+.contact-f .lbl-f span { color: var(--muted); font-weight: 400; letter-spacing: 0.06em; text-transform: none; }
+.contact-f .err.both { min-height: 18px; font-size: 13px; color: var(--warn); font-family: var(--mono); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* acciones */

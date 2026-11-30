@@ -25,6 +25,31 @@
     write(l.slice(0, 200));
     ping('add', p.id);
   }
+  // Lead que entra en dos tiempos: INCOMPLETO al dejar el contacto (mitad del flujo) y
+  // COMPLETO al emitir el pase. Mismo id: se actualiza, conserva estado comercial y actividad.
+  function upsert(p, nota) {
+    const l = read();
+    const fin = () => [
+      { t: now(), txt: 'Completó SILA' + (p.origen && p.origen.segundos ? ` en ${p.origen.segundos} s` : '') },
+      { t: now(), txt: `Cargado en CRM como ${String(p.temperatura).toUpperCase()}` },
+      { t: now(), txt: 'Mail de aviso al equipo comercial' },
+    ];
+    const x = l.find((y) => y.id === p.id);
+    if (!x) {
+      const eventos = p.avance === 'incompleto'
+        ? [{ t: now(), txt: nota || 'Dejó sus datos de contacto en SILA' }, { t: now(), txt: 'Cargado en CRM como INCOMPLETO' }]
+        : fin();
+      l.unshift({ ...p, estado: 'nuevo', eventos });
+      write(l.slice(0, 200));
+      ping('add', p.id);
+      return;
+    }
+    const antes = x.avance;
+    Object.assign(x, p, { estado: x.estado, eventos: x.eventos || [] });
+    if (p.avance === 'completo' && antes !== 'completo') x.eventos.push(...fin());
+    write(l);
+    ping('update', p.id);
+  }
   function update(id, fn) {
     const l = read();
     const x = l.find((y) => y.id === id);
@@ -81,5 +106,5 @@
     ping('seed');
   }
 
-  window.SILA_STORE = { read, add, update, setEstado, log, clear, seed, onChange, ESTADOS };
+  window.SILA_STORE = { read, add, upsert, update, setEstado, log, clear, seed, onChange, ESTADOS };
 })();

@@ -15,6 +15,14 @@ Canal de ingreso de leads para silicon-access.com. Concepto e ideas: [docs/IDEAS
 
 - Destino simulado: `crm.html` (tablero por estado, planilla tipo Google Sheet, ficha, CSV real, llegada en vivo entre pestañas) + WhatsApp simulado al cierre. Leads en localStorage del navegador.
 
+## SILA Comercial: cambios del 2026-11-30
+- **"Otra — contanos cuál"**: pasa de 120 a **500 caracteres**. El campo crece con el texto y muestra un contador. Enter continúa y Shift+Enter hace un renglón nuevo. El lead guarda el texto completo; en el pase y en el QR va recortado (60 y 140 caracteres) para que el QR se siga escaneando.
+- **Email y teléfono**: dos campos opcionales; al menos uno es obligatorio y se valida cada uno.
+- **Contacto a mitad del flujo**: la pregunta va en el checkpoint 4, después de "Etapa" (antes era el último paso). Al dejar el contacto, el lead entra como **INCOMPLETO** y se actualiza con cada respuesta. Al emitir el pase pasa a **COMPLETO**, con el mismo id.
+  - Demo: la bandeja (`crm.html`) muestra el rótulo "INCOMPLETO · último paso" y una columna "Avance".
+  - Producción (`backend/apps-script.gs`): actualiza la misma fila, sin duplicar. El mail sale al completarse. Si el lead queda incompleto, `avisarIncompletos()` lo avisa a los 30 min; se instala una vez con `instalarAvisoIncompletos()`.
+  - HubSpot: un lead que deja sólo teléfono puede quedar duplicado, porque HubSpot une los contactos por email.
+
 ## SILA Ayuda: asistente para residentes (2026-11-17)
 Botón flotante en la maqueta (`index.html`, se abre directo con `?ayuda=1`). Globo en PC y pantalla completa en celular.
 - **Tono humano, sin citas.** Responde con 77 **fichas** (`kb/cards/*.json`) redactadas en voseo a partir de los manuales, con pasos cortos.
@@ -76,4 +84,4 @@ Servidor estático en la carpeta (ej. `python -m http.server 8340`) y abrir:
 
 ## HubSpot: campos del formulario
 `firstname, lastname, email, phone, city, jobtitle, company` + propiedades custom
-`sila_vertical, sila_temperatura, sila_resumen, sila_id`.
+`sila_vertical, sila_temperatura, sila_resumen, sila_id, sila_avance` (`incompleto` / `completo`).
