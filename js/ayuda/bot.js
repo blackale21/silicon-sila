@@ -84,7 +84,7 @@
       note(origen === 'prueba' ? `Prueba: ahora simulás que ${sesion ? 'YA iniciaste' : 'NO iniciaste'} sesión.` : (sesion ? 'Sesión iniciada.' : 'Sesión cerrada.'), 'warn');
       await say(sesion ? '<p>Listo, ya estás dentro. Contame qué te está pasando con la app y lo vemos juntos.</p>'
         : '<p>Te ayudo a ingresar a tu cuenta de Silicon Access, en la app o en la web. Contame qué te pasa.</p>', 30);
-      if (sesion) await mostrarTemas();
+      await mostrarTemas();
     }
   }
   pintarSesion();
@@ -101,17 +101,26 @@
     { k: 'datos', label: 'Carga de datos', pregunta: '¿Qué datos querés cargar o cambiar?', ids: ['perfil-cambiar-mis-datos', 'perfil-foto', 'autogestion-vehiculos-mascotas', 'vehiculo-eliminar', 'autogestion-de-documentacion-seguro-art', 'autogestion-de-documentacion-antecedentes-penales', 'autogestion-de-documentacion-estado', 'lote-no-aparece-vincular', 'mis-lotes-varios-barrios'] },
     { k: 'acc', label: 'Problemas de acceso', pregunta: '¿Qué problema de acceso tenés?', ids: ['acceso-olvide-contrasena', 'acceso-cual-es-mi-usuario', 'acceso-celular-nuevo', 'acceso-app-pide-huella', 'face-id-no-me-abre', 'autorizaciones-visita-no-figura', 'llave-inactiva', 'estoy-llegando-no-llega'] },
   ];
+  // Sin sesión: las consultas más comunes sobre la cuenta (todas son fichas de ingreso)
+  const TEMAS_INGRESO = [
+    { k: 'clave', label: 'Olvidé mi contraseña', ids: ['acceso-olvide-contrasena'] },
+    { k: 'usuario', label: 'No sé cuál es mi usuario', ids: ['acceso-cual-es-mi-usuario'] },
+    { k: 'nollega', label: 'No me llegó la invitación o el código', pregunta: '¿Qué es lo que no te llegó?', ids: ['invitacion-y-registracion-no-llega-mail-invitacion', 'acceso-no-llega-codigo', 'invitacion-y-registracion-crear-contrasena-desde-mail', 'invitacion-y-registracion-me-cargo-un-familiar'] },
+    { k: 'primera', label: 'Es mi primera vez: crear mi cuenta', pregunta: '¿Cómo te invitaron a la app?', ids: ['invitacion-y-registracion-crear-contrasena-desde-mail', 'invitacion-y-registracion-registrarme-con-qr', 'acceso-activar-con-codigo', 'invitacion-y-registracion-me-cargo-un-familiar', 'invitacion-y-registracion-bajar-la-app'] },
+  ];
   async function mostrarTemas() {
-    if (!sesion) return;
     try { await KB.load(); } catch (_) { return; }
-    await say('<p>Estas son las consultas más comunes, tocá una o escribime con tus palabras:</p>', 20);
-    opts(TEMAS.map((t) => ({ label: t.label, run: () => { me(t.label); elegirTema(t); } })), 'ay-temas');
+    const lista = sesion ? TEMAS : TEMAS_INGRESO;
+    await say(sesion ? '<p>Estas son las consultas más comunes, tocá una o escribime con tus palabras:</p>'
+      : '<p>Estas son las consultas más comunes sobre la cuenta. Tocá una o escribime con tus palabras:</p>', 20);
+    opts(lista.map((t) => ({ label: t.label, run: () => { me(t.label); elegirTema(t); } })), 'ay-temas');
   }
   async function elegirTema(t) {
     cortarSilencio();
     st = { phase: 'busy', caso: newCaso(t.label), query: t.label, ctx: {}, card: null };
     await guardar(`Consulta registrada · eligió el tema «${t.label}»`, 'registrado');
     const cs = t.ids.map((id) => KB.K.cards.find((c) => c.id === id)).filter(Boolean);
+    if (cs.length === 1) { appendClar(cs[0].title); return answerCard(cs[0]); }
     st.phase = 'choose';
     await say(`<p>${esc(t.pregunta)} Elegí una, o si no está, contámelo con tus palabras.</p>`, 20);
     opts([...cs.map((c) => ({ label: c.title, run: () => { me(c.title); appendClar(c.title); answerCard(c); } })),
@@ -185,7 +194,7 @@
     await say(sesion ? `<p>${saludo} Soy SILA, de Silicon Access. Contame qué te está pasando con la app y lo vemos juntos.</p>`
       : `<p>${saludo} Soy SILA, de Silicon Access. Te ayudo a <b>ingresar a tu cuenta</b>, en la app o en la web. Contame qué te pasa.</p>`, 40);
     try { await KB.load(); } catch (e) { note('No pude cargar la información de ayuda en este momento.', 'bad'); return; }
-    if (sesion && st.phase === 'idle') await mostrarTemas();
+    if (st.phase === 'idle') await mostrarTemas();
   }
 
   /* ── frases típicas de los vecinos (informe de la ticketera de Soporte) ──
